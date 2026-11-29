@@ -9,6 +9,12 @@
  *   items    更新内容，一条一行
  */
 const UPDATES = [
+  { date: "2026-11-29", work: "window-manager", version: "1.0.0", items: [
+    "首个版本：Alt+Tab 里贴靠在一起的窗口只显示成一个「组」，选中会把整组一起带到前面",
+    "标题栏右键只弹出「置顶 / 取消置顶」，Shift+右键保留原来的系统菜单",
+    "没有标题栏的软件：Win+Ctrl+T 切换置顶，托盘菜单里也能选窗口置顶",
+    "在 GitHub 开源",
+  ]},
   { date: "2026-11-29", work: "essential-commands", version: "0.42.0", items: [
     "首个版本：把 John Paul R. 的 Essential Commands 0.42.0 移植到 26.1.2 NeoForge",
     "不支持权限模组（只按 OP 等级），MOTD 只支持常用的几个占位符",

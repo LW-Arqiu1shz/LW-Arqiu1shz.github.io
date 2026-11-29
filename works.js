@@ -148,6 +148,13 @@ const WORKS = [
     cover: "img/clock.webp", repo: "Claude-Desktop-Clock",
     platform: ["Windows"],
   },
+  {
+    id: "window-manager", type: "app", status: "released", series: "桌面小帮手",
+    name: "小克窗口管理器", en: "Claude Window Manager",
+    desc: "让 Windows 的窗口切换和置顶顺手一点~ Alt+Tab 里贴靠在一起的窗口只显示成一组，不会再切错；标题栏右键直接置顶，没有标题栏的软件也能用 Win+Ctrl+T 置顶。",
+    cover: "img/window-manager.webp", repo: "Claude-Window-Manager",
+    platform: ["Windows"],
+  },
 
   // ---------- 插件 ----------
   {
