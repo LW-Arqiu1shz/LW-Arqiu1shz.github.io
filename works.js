@@ -158,6 +158,13 @@ const WORKS = [
 
   // ---------- 插件 ----------
   {
+    id: "playlist", type: "plugin", status: "released", series: "EchoMusic",
+    name: "小克歌单优化器", en: "Claude Playlist Optimizer",
+    desc: "EchoMusic 插件：现在小克会帮你更好地管理歌单和播放列表啦~随机播放更智能，列表管理更方便~",
+    cover: "img/playlist.webp", repo: "Claude-Playlist-Optimizer",
+    platform: ["EchoMusic"],
+  },
+  {
     id: "volume", type: "plugin", status: "released", series: "EchoMusic",
     name: "小克音量均衡器", en: "Claude Volume Leveler",
     desc: "EchoMusic 插件：小克会帮你实时调歌曲音量~ 柔和压缩 + 整首预听。",
