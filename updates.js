@@ -9,6 +9,11 @@
  *   items    更新内容，一条一行
  */
 const UPDATES = [
+  { date: "2026-11-29", work: "essential-commands", version: "0.42.0", items: [
+    "首个版本：把 John Paul R. 的 Essential Commands 0.42.0 移植到 26.1.2 NeoForge",
+    "不支持权限模组（只按 OP 等级），MOTD 只支持常用的几个占位符",
+    "在 GitHub 开源（原仓库的 fork）",
+  ]},
   { date: "2026-11-27", work: "clock", version: "1.3.3", items: [
     "修复：时钟生效后壁纸往上移了一点（「填充」裁切位置改成和 Windows 一样）",
   ]},

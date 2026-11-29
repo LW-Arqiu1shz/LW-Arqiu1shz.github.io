@@ -132,6 +132,13 @@ const WORKS = [
     cover: "img/shear.webp",
     versions: { Fabric: ["26.3"] },
   },
+  {
+    id: "essential-commands", type: "mod", status: "released", series: "原版小优化",
+    name: "基础命令", en: "Essential Commands NeoForged",
+    desc: "John Paul R. 的服务端命令模组 Essential Commands 的非官方 NeoForge 移植版：tpa、home、warp、back、随机传送、昵称……只装在服务端就能用。",
+    cover: "img/essential-commands.webp", repo: "Essential-Commands-NeoForged",
+    versions: { NeoForge: ["26.1.2"] },
+  },
 
   // ---------- 软件 ----------
   {
