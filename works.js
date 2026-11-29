@@ -70,7 +70,7 @@ const WORKS = [
 
   // ---------- 原版小优化 ----------
   {
-    id: "lets-start-together", type: "mod", status: "released", series: "原版小优化",
+    id: "lets-start-together", type: "mod", mcmod: 33345, status: "released", series: "原版小优化",
     name: "联机小厅", en: "Let's Start Together!",
     desc: "“我还没进来呢你们怎么开玩了”联机时总有人网不好进不来？先在小厅里集合，等大家都进来再一起开始，就没有进度差的烦恼啦~",
     cover: "img/lets-start-together.webp", repo: "Lets-Start-Together",
