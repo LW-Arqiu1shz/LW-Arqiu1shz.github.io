@@ -61,6 +61,13 @@ const WORKS = [
     versions: { NeoForge: ["1.21.1", "26.1.2", "26.3"] },
   },
   {
+    id: "origolds-assembled", type: "mod", status: "released", series: "金源工艺系列",
+    name: "金源工艺 · 合", en: "OriGolds: Assembled",
+    desc: "金源工艺、古金极锻、工业时代三合一，装这一个就够了。不用再分别找前置和附属，一个 jar 装好全套。",
+    cover: "img/origolds-assembled.webp", repo: "OriGolds-Assembled",
+    versions: { NeoForge: ["1.21.1", "26.1.2", "26.3"] },
+  },
+  {
     id: "origolds-ga", type: "mod", status: "dev", series: "金源工艺系列",
     name: "金源工艺：源金渴望", en: "OriGolds: Gilding Avarice",
     desc: "以《金源工艺》为基础，添加了一整套完整的龙后流程。数值爆炸的凝源镀金、数个 BOSS 和副本等你挑战。开肝吧，我的朋友！",
@@ -134,7 +141,7 @@ const WORKS = [
   },
   {
     id: "essential-commands", type: "mod", status: "released", series: "原版小优化",
-    name: "基础命令", en: "Essential Commands NeoForged",
+    name: "Essential Commands NeoForged",
     desc: "John Paul R. 的服务端命令模组 Essential Commands 的非官方 NeoForge 移植版：tpa、home、warp、back、随机传送、昵称……只装在服务端就能用。",
     cover: "img/essential-commands.webp", repo: "Essential-Commands-NeoForged",
     versions: { NeoForge: ["26.1.2"] },
