@@ -1,10 +1,21 @@
 {
   "homepage": "https://github.com/LW-Arqiu1shz/Essential-Commands-NeoForged/releases/latest",
   "promos": {
-    "26.1.2-latest": "1.0.0",
-    "26.1.2-recommended": "1.0.0"
+    "1.21.1-latest": "1.0.1",
+    "1.21.1-recommended": "1.0.1",
+    "26.1.2-latest": "1.0.1",
+    "26.1.2-recommended": "1.0.1",
+    "26.3-latest": "1.0.1",
+    "26.3-recommended": "1.0.1"
+  },
+  "1.21.1": {
+    "1.0.1": "新增 1.21.1、26.3 NeoForge 版本\n优化通用模组逻辑，改用通用库「阿秋模组核心」（已内嵌，无需另装）"
   },
   "26.1.2": {
-    "1.0.0": "首个版本：把 John Paul R. 的 Essential Commands 0.42.0 移植到 26.1.2 NeoForge\n不支持权限模组（只按 OP 等级），MOTD 只支持常用的几个占位符\n在 GitHub 开源（原仓库的 fork）"
+    "1.0.0": "首个版本：把 John Paul R. 的 Essential Commands 0.42.0 移植到 26.1.2 NeoForge\n不支持权限模组（只按 OP 等级），MOTD 只支持常用的几个占位符\n在 GitHub 开源（原仓库的 fork）",
+    "1.0.1": "新增 1.21.1、26.3 NeoForge 版本\n优化通用模组逻辑，改用通用库「阿秋模组核心」（已内嵌，无需另装）"
+  },
+  "26.3": {
+    "1.0.1": "新增 1.21.1、26.3 NeoForge 版本\n优化通用模组逻辑，改用通用库「阿秋模组核心」（已内嵌，无需另装）"
   }
 }

@@ -9,6 +9,10 @@
  *   items    更新内容，一条一行
  */
 const UPDATES = [
+  { date: "2026-12-04", work: "essential-commands", version: "1.0.1", items: [
+    "新增 1.21.1、26.3 NeoForge 版本",
+    "优化通用模组逻辑，改用通用库「阿秋模组核心」（已内嵌，无需另装）",
+  ]},
   { date: "2026-12-04", work: "origolds", version: "1.1.5", items: [
     "优化通用模组逻辑，改用通用库「阿秋模组核心」（已内嵌，无需另装）",
     "加入更新提醒：进入世界时，如果装的阿秋的模组有新版本，聊天栏会提示",
@@ -108,7 +112,7 @@ const UPDATES = [
     "没有标题栏的软件：Win+Ctrl+T 切换置顶，托盘菜单里也能选窗口置顶",
     "在 GitHub 开源",
   ]},
-  { date: "2026-11-29", work: "essential-commands", version: "1.0.0", items: [
+  { date: "2026-11-29", work: "essential-commands", version: "1.0.0", only: ["26.1.2"], items: [
     "首个版本：把 John Paul R. 的 Essential Commands 0.42.0 移植到 26.1.2 NeoForge",
     "不支持权限模组（只按 OP 等级），MOTD 只支持常用的几个占位符",
     "在 GitHub 开源（原仓库的 fork）",

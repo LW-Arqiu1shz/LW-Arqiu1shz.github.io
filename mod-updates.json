@@ -139,9 +139,17 @@
       "name_en": "Essential Commands NeoForged",
       "page": "https://github.com/LW-Arqiu1shz/Essential-Commands-NeoForged/releases/latest",
       "latest": {
-        "*": "1.0.0"
+        "*": "1.0.1"
       },
       "releases": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-04",
+          "changes": [
+            "新增 1.21.1、26.3 NeoForge 版本",
+            "优化通用模组逻辑，改用通用库「阿秋模组核心」（已内嵌，无需另装）"
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-11-29",

@@ -145,7 +145,7 @@ const WORKS = [
     name: "Essential Commands NeoForged",
     desc: "John Paul R. 的服务端命令模组 Essential Commands 的非官方 NeoForge 移植版：tpa、home、warp、back、随机传送、昵称……只装在服务端就能用。",
     cover: "img/essential-commands.webp", repo: "Essential-Commands-NeoForged",
-    versions: { NeoForge: ["26.1.2"] },
+    versions: { NeoForge: ["1.21.1", "26.1.2", "26.3"] },
   },
 
   // ---------- 软件 ----------
