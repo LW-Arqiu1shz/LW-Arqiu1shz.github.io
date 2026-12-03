@@ -127,6 +127,12 @@ dialog.log{border:1px solid var(--line);border-radius:18px;background:var(--card
   width:min(560px,calc(100vw - 32px));max-height:min(640px,82vh);box-shadow:var(--shadow-hover)}
 dialog.log.big{width:min(820px,calc(100vw - 32px));max-height:min(760px,86vh)}
 .thanks-body{overflow-y:auto;padding:14px 18px 20px}
+/* QQ群弹窗 */
+dialog.log.qq{width:min(380px,calc(100vw - 32px))}
+.qq-body{overflow-y:auto;padding:16px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.qq-body img{width:100%;max-width:300px;height:auto;border-radius:14px;border:1px solid var(--line)}
+.qq-body p{margin:0;color:var(--dim);font-size:13px}
+.qq-body .btn{font-size:14px;padding:9px 18px}
 .thanks-body h4{margin:6px 0 10px;font-size:14px;color:var(--faint);font-weight:600}
 .thanks-body p.lead{margin:0 0 14px;color:var(--dim);font-size:14px}
 dialog.log[open]{display:flex;flex-direction:column;animation:bub .16s ease-out both}
@@ -242,8 +248,8 @@ footer a{color:var(--dim)}
   .navlinks{gap:0}
   .navlinks button{font-size:12.5px;padding:6px 4px}
   .logo{font-size:16px}
-  .top-right{gap:5px}
-  .icon-btn{padding:0 9px}
+  .top-right{gap:4px}
+  .icon-btn{padding:0 8px}
   .entry{grid-template-columns:1fr;gap:2px}
 }
 @media (max-width:860px){
@@ -261,8 +267,12 @@ footer a{color:var(--dim)}
   <nav class="top">
     <a class="logo" href="#">Arqiu<span>-owo</span></a>
     <div class="top-right">
-      <div class="navlinks"><button id="logBtn" type="button">网站维护日志</button><button id="thanksBtn" type="button">鸣谢</button></div>
+      <div class="navlinks"><button id="logBtn" type="button"><span class="hide-m">网站</span>维护日志</button><button id="thanksBtn" type="button">鸣谢</button></div>
       <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"></button>
+      <button class="icon-btn" id="qqBtn" type="button" title="加入 QQ 群" aria-label="加入 QQ 群">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+        <span class="gh-text">QQ群</span>
+      </button>
       <a class="icon-btn" href="https://center.mcmod.cn/188965/" target="_blank" rel="noopener" title="我的 MC百科主页" aria-label="MC百科">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"/><path d="M8 7h7"/></svg>
         <span class="gh-text">MC百科</span>
@@ -312,6 +322,15 @@ footer a{color:var(--dim)}
     <div class="partners" id="partnersAI"></div>
     <h4 style="margin-top:18px">朋友们</h4>
     <div class="partners" id="partnersPeople"></div>
+  </div>
+</dialog>
+
+<dialog class="log qq" id="qqDlg" aria-labelledby="qqTitle">
+  <div class="log-head"><h3 id="qqTitle">💬 加入 QQ 群</h3><button class="log-x" id="qqX" type="button" aria-label="关闭">×</button></div>
+  <div class="qq-body">
+    <img src="img/qq-group.png" width="498" height="625" alt="Arqiu的模组工坊 QQ群二维码，群号 640862688" loading="lazy">
+    <p>用 QQ 扫码，或者直接点下面的按钮~</p>
+    <a class="btn primary" href="https://qm.qq.com/q/yROES8nqxi" target="_blank" rel="noopener">点击此处申请加入</a>
   </div>
 </dialog>
 
@@ -591,6 +610,12 @@ footer a{color:var(--dim)}
   $("#thanksBtn").onclick = () => { closeBubble(); tdlg.showModal(); };
   $("#thanksX").onclick = () => tdlg.close();
   tdlg.addEventListener("click", e => { if (e.target === tdlg) tdlg.close(); });
+
+  /* QQ群 */
+  const qdlg = $("#qqDlg");
+  $("#qqBtn").onclick = () => { closeBubble(); qdlg.showModal(); };
+  $("#qqX").onclick = () => qdlg.close();
+  qdlg.addEventListener("click", e => { if (e.target === qdlg) qdlg.close(); });
 
   /* 吸顶阴影 */
   const bar = $("#bar");
