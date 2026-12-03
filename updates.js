@@ -9,6 +9,11 @@
  *   items    更新内容，一条一行
  */
 const UPDATES = [
+  { date: "2026-12-04", work: "arqiucore", version: "1.0.0", items: [
+    "首个版本：更新提醒（进入世界时，装的阿秋的模组有新版本会在聊天栏提示）、模组列表双语名称",
+    "已内嵌进阿秋的全部模组，不用单独下载",
+    "在 GitHub 开源",
+  ]},
   { date: "2026-12-04", work: "essential-commands", version: "1.0.1", items: [
     "新增 1.21.1、26.3 NeoForge 版本",
     "优化通用模组逻辑，改用通用库「阿秋模组核心」（已内嵌，无需另装）",

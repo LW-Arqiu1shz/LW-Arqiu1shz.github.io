@@ -38,6 +38,13 @@ const WORKS = [
     cover: "img/enplotify.webp", repo: "EnPlotify",
     versions: { NeoForge: ["26.1.2"] },
   },
+  {
+    id: "arqiucore", type: "mod", status: "released",
+    name: "阿秋模组核心", en: "Arqiu Core",
+    desc: "阿秋的模组共用的前置库：进入世界时提醒你哪些阿秋的模组出了新版本，还让模组列表里的名字跟着游戏语言走。已经内嵌进阿秋的每个模组，不用单独下载。",
+    cover: "img/arqiucore.webp", repo: "Arqiu-Core",
+    versions: { Fabric: ["26.1.2", "26.2", "26.3"], NeoForge: ["1.21.1", "26.1.2", "26.2", "26.3"], Forge: ["1.20.1"] },
+  },
 
   // ---------- 金源工艺系列 ----------
   {
