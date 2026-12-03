@@ -124,7 +124,7 @@ const WORKS = [
     name: "树苗，听话！", en: "Let the Trees Grow",
     desc: "帮助受够了树不爱长高的你，重拾种树的好心情。",
     cover: "img/trees.webp",
-    versions: { Fabric: ["26.1.2", "26.3"] },
+    versions: { Fabric: ["26.1.2", "26.3"], NeoForge: ["26.1.2", "26.3"] },
   },
   {
     id: "minecarts", type: "mod", modid: "controlled_minecarts", mcmod: 32261, status: "released", series: "原版小优化",
