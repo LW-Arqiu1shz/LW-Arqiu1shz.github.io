@@ -1,0 +1,17 @@
+{
+  "homepage": "https://www.mcmod.cn/download/31901.html",
+  "promos": {
+    "26.1.2-latest": "1.1.0",
+    "26.1.2-recommended": "1.1.0",
+    "26.3-latest": "1.1.0",
+    "26.3-recommended": "1.1.0"
+  },
+  "26.1.2": {
+    "1.0.0": "加入村民交易平衡和仇恨不为负功能",
+    "1.1.0": "新增 26.1.2 Fabric、26.1.2 NeoForge、26.3 NeoForge 版本"
+  },
+  "26.3": {
+    "1.0.0": "加入村民交易平衡和仇恨不为负功能",
+    "1.1.0": "新增 26.1.2 Fabric、26.1.2 NeoForge、26.3 NeoForge 版本"
+  }
+}

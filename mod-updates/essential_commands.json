@@ -1,0 +1,10 @@
+{
+  "homepage": "https://github.com/LW-Arqiu1shz/Essential-Commands-NeoForged/releases/latest",
+  "promos": {
+    "26.1.2-latest": "0.42.0",
+    "26.1.2-recommended": "0.42.0"
+  },
+  "26.1.2": {
+    "0.42.0": "首个版本：把 John Paul R. 的 Essential Commands 0.42.0 移植到 26.1.2 NeoForge\n不支持权限模组（只按 OP 等级），MOTD 只支持常用的几个占位符\n在 GitHub 开源（原仓库的 fork）"
+  }
+}
