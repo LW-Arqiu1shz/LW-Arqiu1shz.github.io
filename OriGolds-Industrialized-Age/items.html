@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物品图鉴 · 金源工艺：工业时代WIKI - 阿秋的小仓库</title>
+<meta name="description" content="金源工艺：工业时代（OriGolds: Industrialized Age）全部物品和机器的用途、数值与合成表">
+<link rel="icon" type="image/png" href="../img/favicon-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="../img/favicon-white.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:title" content="金源工艺：工业时代 · 物品图鉴">
+<meta property="og:image" content="../img/origolds-ia.webp">
+<meta name="updated" content="2026-12-04T18:53:27Z">
+<link rel="stylesheet" href="../OriGolds/wiki.css">
+<link rel="stylesheet" href="/mc/mc.css">
+</head>
+<body data-mod="金源工艺：工业时代" data-cat="item">
+<header class="top">
+  <a class="brand" href="../">←<span class="full"> 阿秋的<b>小仓库</b></span></a>
+  <button class="icon-btn" id="tocBtn" type="button">目录</button>
+  <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"></button>
+</header>
+<aside class="side" id="toc"></aside>
+<div class="shade" id="shade"></div>
+
+<div class="doc">
+  <main>
+  <div class="head">
+    <img src="../img/origolds-ia.webp" alt="">
+    <div class="txt">
+      <div class="kicker">ORIGOLDS: INDUSTRIALIZED AGE · 物品图鉴</div>
+      <h1>金源工艺：工业时代</h1>
+      <p>每个物品和机器能干什么、怎么合成，都在这里。</p>
+    </div>
+  </div>
+
+<section id="materials" data-g="材料" data-t="基础材料">
+  <h2><span class="n">00</span>基础材料</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/origold_gear.png" alt=""></td><td>金源齿轮</td><td>做机器用的零件，几乎每台机器都要 1 个。一次合成 8 个。</td></tr>
+    <tr><td><img class="ico" src="img/resource_generator_core.png" alt=""></td><td>资源发生器核心</td><td>做沙砾发生器用。</td></tr>
+    <tr><td><img class="ico" src="img/shiny_crumb.png" alt=""></td><td>闪亮碎粒</td><td>用筛洗机筛，出 1 个矿物，多半是煤、铜、铁。</td></tr>
+    <tr><td><img class="ico" src="img/shiny_shard.png" alt=""></td><td>闪亮碎片</td><td>用筛洗机筛，出好东西的机会比碎粒高一点。</td></tr>
+    <tr><td><img class="ico" src="img/shiny_chunk.png" alt=""></td><td>闪亮碎块</td><td>用筛洗机筛，钻石 2.5%、绿宝石 2%。</td></tr>
+    <tr><td></td><td>精炼粗铁 / 铜 / 金</td><td>粉碎机粉碎粗矿得到，1 个变 2 个。能烧，不能合成。</td></tr>
+  </table></div>
+  <p>各种碎屑能筛出什么，见 <a href="mechanics.html#shiny">刷矿：筛洗与粉碎</a>。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="金源齿轮 ×8" data-r="#栏杆,#栏杆,#栏杆|#栏杆,魔金之核,#栏杆|#栏杆,#栏杆,#栏杆" data-out="金源齿轮 ×8"></div>
+    <div class="recipe" data-name="资源发生器核心" data-r="钻石,#镐,钻石|#斧,魔金之核,#斧|钻石,#镐,钻石" data-out="资源发生器核心" data-note="镐和斧的位置对调也行"></div>
+  </div>
+</section>
+
+<section id="power" data-g="能量" data-t="发电与储能">
+  <h2><span class="n">01</span>发电与储能</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/wind_origold_energia_generator.png" alt=""></td><td>风驱金源能量发生器</td><td>每秒 1u，放在哪里都能发电。存 120u。</td></tr>
+    <tr><td><img class="ico" src="img/water_origold_energia_generator.png" alt=""></td><td>水驱金源能量发生器</td><td>每秒 3u，旁边要挨着水。存 360u。</td></tr>
+    <tr><td><img class="ico" src="img/fire_origold_energia_generator.png" alt=""></td><td>火驱金源能量发生器</td><td>每秒 10u，烧熔炉燃料。存 1200u。能贴虹彩印记。</td></tr>
+    <tr><td><img class="ico" src="img/magic_origold_energia_generator.png" alt=""></td><td>魔驱金源能量发生器</td><td>每秒 50u，烧魔金之核（一个 100 秒，共 5000u）。存 6000u。能贴虹彩印记。</td></tr>
+    <tr><td><img class="ico" src="img/origold_energia_capacitor.png" alt=""></td><td>金源蓄能电容</td><td>存 60000u，网里用电时先用它的。外面能看到电量。</td></tr>
+  </table></div>
+  <p>发电机一级一级往上合成。连线方法见 <a href="mechanics.html#wire">无线能量线路</a>。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="风驱金源能量发生器" data-r="#木板,金源齿轮,#木板|#木板,白色羊毛/皮革,#木板|#木板,金源齿轮,#木板" data-out="风驱金源能量发生器"></div>
+    <div class="recipe" data-name="水驱金源能量发生器" data-r="圆石,风驱发生器,圆石|圆石,桶,圆石|圆石,风驱发生器,圆石" data-out="水驱金源能量发生器"></div>
+    <div class="recipe" data-name="火驱金源能量发生器" data-r="重质压力板,水驱发生器,重质压力板|重质压力板,熔炉,重质压力板|重质压力板,水驱发生器,重质压力板" data-out="火驱金源能量发生器"></div>
+    <div class="recipe" data-name="魔驱金源能量发生器" data-r="钻石,火驱发生器,钻石|钻石,附魔台,钻石|钻石,火驱发生器,钻石" data-out="魔驱金源能量发生器"></div>
+    <div class="recipe" data-name="金源蓄能电容" data-r="铁锭,轻质压力板,铁锭|#玻璃,金源齿轮,#玻璃|铁锭,轻质压力板,铁锭" data-out="金源蓄能电容"></div>
+  </div>
+</section>
+
+<section id="resource" data-g="生产" data-t="资源发生器">
+  <h2><span class="n">02</span>资源发生器</h2>
+  <p>每秒在<b>正上方</b>生成 1 个方块。上面被占住就停，也不扣电。都能贴 <a href="mechanics.html#rainbow">虹彩印记</a> 加速。</p>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/gravel_generator.png" alt=""></td><td>沙砾发生器</td><td>每块耗 5u。</td></tr>
+    <tr><td><img class="ico" src="img/clay_generator.png" alt=""></td><td>黏土发生器</td><td>每块耗 10u。由沙砾发生器升级。</td></tr>
+    <tr><td><img class="ico" src="img/obsidian_generator.png" alt=""></td><td>黑曜石发生器</td><td>每块耗 50u。由黏土发生器升级。</td></tr>
+  </table></div>
+  <div class="recipes">
+    <div class="recipe" data-name="沙砾发生器" data-r="沙砾,沙砾,沙砾|沙砾,资源发生器核心,沙砾|沙砾,沙砾,沙砾" data-out="沙砾发生器"></div>
+    <div class="recipe" data-name="黏土发生器" data-r="黏土块,黏土块,黏土块|黏土块,沙砾发生器,黏土块|黏土块,黏土块,黏土块" data-out="黏土发生器"></div>
+    <div class="recipe" data-name="黑曜石发生器" data-r="黑曜石,黑曜石,黑曜石|黑曜石,黏土发生器,黑曜石|黑曜石,黑曜石,黑曜石" data-out="黑曜石发生器"></div>
+  </div>
+</section>
+
+<section id="gather" data-t="采集">
+  <h2><span class="n">03</span>采集</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/origold_logger.png" alt=""></td><td>金源伐木模块</td><td>周围 3×3×3 里有木头，就把整棵树砍掉（一次最多 256 个木头）。每个木头 1u，树叶和藤蔓免费一起清掉。掉落物都放在机器上方。</td></tr>
+    <tr><td><img class="ico" src="img/origold_driller.png" alt=""></td><td>金源采掘模块</td><td>挖掉贴着它的 6 个面上的方块，每个 1u。基岩这类挖不动的不挖。</td></tr>
+    <tr><td><img class="ico" src="img/origold_kela_machine.png" alt=""></td><td>金源坷垃机</td><td>每秒给范围里的作物、树苗等狠狠催熟一次，也会让光秃秃的泥土长回草。范围里每处理一个方块 1u，另外要吃骨粉。</td></tr>
+  </table></div>
+  <h3>坷垃机档位</h3>
+  <p>空手 <span class="k">Ctrl</span> + 左/右键 切换，默认第 4 档。</p>
+  <div class="tablewrap"><table>
+    <tr><th>档位</th><th>范围</th><th>每轮骨粉</th></tr>
+    <tr><td>1</td><td>3×3×3</td><td>25% 概率吃 1 个</td></tr>
+    <tr><td>2</td><td>5×5×5</td><td>1 个</td></tr>
+    <tr><td>3</td><td>7×7×7</td><td>2 个</td></tr>
+    <tr><td>4</td><td>9×9×9</td><td>4 个</td></tr>
+  </table></div>
+  <div class="recipes">
+    <div class="recipe" data-name="金源伐木模块" data-l="金块,金源齿轮,#斧" data-out="金源伐木模块"></div>
+    <div class="recipe" data-name="金源采掘模块" data-l="金块,金源齿轮,#镐" data-out="金源采掘模块"></div>
+    <div class="recipe" data-name="金源坷垃机" data-l="金块,金源齿轮,堆肥桶" data-out="金源坷垃机"></div>
+  </div>
+</section>
+
+<section id="process" data-g="加工" data-t="粉碎、筛洗、炼金">
+  <h2><span class="n">04</span>粉碎、筛洗、炼金</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/origold_pulverizer.png" alt=""></td><td>金源粉碎机</td><td>粗矿 → 2 个精炼粗矿；矿石方块 → 2 倍挖掘产物；黑曜石 → 6~10 个闪亮碎屑。每次 5u。</td></tr>
+    <tr><td><img class="ico" src="img/origold_sifter.png" alt=""></td><td>金源筛洗机</td><td>沙砾、黏土 → 闪亮碎屑；闪亮碎屑 → 矿物。每次 5u。</td></tr>
+    <tr><td><img class="ico" src="img/origold_chrysopoeia_station.png" alt=""></td><td>金源炼金站</td><td>把矿物攒成「炼金凝造价量」，每 2048 换 1 个金锭（10u）。</td></tr>
+  </table></div>
+  <p>粉碎机和筛洗机从旁边 4 个侧面、下面的箱子或地上拿原料，每刻处理 1 个，产物放进上面的箱子。具体产出见 <a href="mechanics.html#shiny">刷矿</a> 和 <a href="mechanics.html#alchemy">炼金</a>。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="金源粉碎机" data-l="金块,金源齿轮,砂轮" data-out="金源粉碎机"></div>
+    <div class="recipe" data-name="金源筛洗机" data-l="金块,金源齿轮,炼药锅" data-out="金源筛洗机"></div>
+    <div class="recipe" data-name="金源炼金站" data-l="青金石块,金块,金源齿轮" data-out="金源炼金站"></div>
+  </div>
+</section>
+
+<section id="workshop" data-t="熔炼、合成、附魔">
+  <h2><span class="n">05</span>熔炼、合成、附魔</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/origold_hyperfurnace.png" alt=""></td><td>金源超级熔炉</td><td>用电代替燃料的熔炉，有 27 格。</td></tr>
+    <tr><td><img class="ico" src="img/origold_mech_crafter.png" alt=""></td><td>金源自动合成机</td><td>在界面里锁定一个配方，它只收配方里的材料，凑齐就合成，每次 1u。顶上和四面会显示配方和成品。</td></tr>
+    <tr><td><img class="ico" src="img/origold_mech_enchanter.png" alt=""></td><td>金源自动附魔机</td><td>像铁砧一样合并附魔，能突破上限到 2 倍，也能把附魔拆到书上。详见 <a href="mechanics.html#enchant">自动附魔机</a>。</td></tr>
+  </table></div>
+  <h3>超级熔炉档位</h3>
+  <p>空手 <span class="k">Ctrl</span> + 左/右键 切换。</p>
+  <div class="tablewrap"><table>
+    <tr><th>档位</th><th>每秒烧几个</th><th>每个耗电</th></tr>
+    <tr><td>1x</td><td>1</td><td>2u</td></tr>
+    <tr><td>5x</td><td>5</td><td>4u</td></tr>
+    <tr><td>20x</td><td>20</td><td>8u</td></tr>
+  </table></div>
+  <h3>自动合成机怎么锁配方</h3>
+  <ul>
+    <li>打开界面，手持物品左键点中间的 3×3 格子，就把这一格锁成这个物品；右键清除。</li>
+    <li>它从箱子、漏斗、管道收材料，合成的方法和原版合成器一样，用的是机器里真实存着的材料。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="金源超级熔炉" data-l="熔炉,金块,金源齿轮" data-out="金源超级熔炉"></div>
+    <div class="recipe" data-name="金源自动合成机" data-l="金块,金源齿轮,工作台" data-out="金源自动合成机"></div>
+    <div class="recipe" data-name="金源自动附魔机" data-l="金块,金源齿轮,附魔台" data-out="金源自动附魔机"></div>
+  </div>
+</section>
+
+<section id="storage" data-g="物流" data-t="储存与搬运">
+  <h2><span class="n">06</span>储存与搬运</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/origold_void_drawer.png" alt=""></td><td>金源虚空抽屉</td><td>只装一种物品，最多 729 组。</td></tr>
+    <tr><td><img class="ico" src="img/origold_gravity_cassette.png" alt=""></td><td>金源引力匣</td><td>把范围里的掉落物吸进来。范围可调：贴脸、3×3×3、5×5×5、7×7×7、9×9×9（默认最大）。</td></tr>
+    <tr><td><img class="ico" src="img/origold_hyperhopper.png" alt=""></td><td>金源超级漏斗</td><td>能自己设定多久吸一次、一次吸几个（最快每刻一次）。输入口、输出口都能转向。可以暂停。</td></tr>
+    <tr><td><img class="ico" src="img/origold_voiding_station.png" alt=""></td><td>金源销毁站</td><td>盯着上面一格。某种物品一段时间没变少，就当成垃圾全删掉。</td></tr>
+  </table></div>
+  <ul>
+    <li>抽屉、引力匣、超级漏斗都能 <b>绑定</b>：手持物品 <span class="k">Alt</span> + 中键 绑定只收这种物品；空手 <span class="k">Alt</span> + 中键 清空绑定。抽屉里还有别的东西时不能绑新物品。</li>
+    <li>虚空抽屉和引力匣在工作台里可以互相转换。</li>
+    <li>销毁站很适合刷怪塔、农场：比如末影人塔的珍珠、猪人塔的腐肉和金剑、农场的毒土豆。上面一格可以是掉落物，也可以是箱子。等待时间用 <span class="k">Alt</span> + 左/右键 调（1 / 2 / 5 / 10 / 20 刻）。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="金源虚空抽屉" data-l="金块,金源齿轮,#箱子" data-out="金源虚空抽屉"></div>
+    <div class="recipe" data-name="金源引力匣" data-l="金源虚空抽屉" data-out="金源引力匣" data-note="反过来，引力匣单独放进去也能变回抽屉"></div>
+    <div class="recipe" data-name="金源超级漏斗" data-l="漏斗,金块,金源齿轮" data-out="金源超级漏斗"></div>
+    <div class="recipe" data-name="金源销毁站" data-l="金块,金源齿轮,桶" data-out="金源销毁站"></div>
+  </div>
+</section>
+
+<section id="redstone" data-g="功能" data-t="放置、红石、鼓风">
+  <h2><span class="n">07</span>放置、红石、鼓风</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/origold_placer.png" alt=""></td><td>金源放置器</td><td>按蓝图在周围 9×9×9 里自动放方块，每放一个 1u。</td></tr>
+    <tr><td><img class="ico" src="img/origold_redstone_pulse_clock.png" alt=""></td><td>金源红石脉冲钟</td><td>每隔一段时间发一次红石脉冲。间隔在界面里设，最长 999 小时，可以暂停、重置。</td></tr>
+    <tr><td><img class="ico" src="img/origold_blower.png" alt=""></td><td>金源鼓风机</td><td>朝前吹出一段风，把里面的实体推走。</td></tr>
+  </table></div>
+  <h3>放置器怎么用</h3>
+  <ol>
+    <li>手持要放的方块 <span class="k">Alt</span> + 中键 点放置器，绑定这个方块。</li>
+    <li><span class="k">Alt</span> + 左键 放置器，进入蓝图模式。右键在周围 9×9×9 里摆半透明的投影。</li>
+    <li><span class="k">Alt</span> + 右键 保存并退出。之后放置器会定时在投影的位置放方块。</li>
+    <li><span class="k">Ctrl</span> + 左/右键 调间隔：1 / 5 / 10 / 20 刻。</li>
+  </ol>
+  <h3>鼓风机档位</h3>
+  <ul>
+    <li><span class="k">Ctrl</span> + 左/右键 调距离：1~8 档，每档 9 格（9~72 格）。</li>
+    <li><span class="k">Ctrl</span> + <span class="k">Alt</span> + 左/右键 调力量：1~4 档，每档 9 格/秒（9~36 格/秒）。</li>
+    <li>每秒耗电 = 距离档 × 力量档（1~32u）。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="金源放置器" data-l="金块,金源齿轮,发射器" data-out="金源放置器"></div>
+    <div class="recipe" data-name="金源红石脉冲钟" data-l="金块,金源齿轮,时钟" data-out="金源红石脉冲钟"></div>
+    <div class="recipe" data-name="金源鼓风机" data-l="金块,金源齿轮,活塞" data-out="金源鼓风机"></div>
+  </div>
+</section>
+
+<section id="rainbowitem" data-t="虹彩印记">
+  <h2><span class="n">08</span>虹彩印记</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/rainbow_mark.png" alt=""></td><td>虹彩印记</td><td>贴在火驱、魔驱发生器或资源发生器上超频，有 5x / 20x / 100x 三档。最多 64 点耐久。详见 <a href="mechanics.html#rainbow">虹彩印记</a>。</td></tr>
+  </table></div>
+  <div class="recipes">
+    <div class="recipe" data-name="虹彩印记" data-r="#染料,#染料,#染料|#染料,魔金之核,#染料|#染料,紫水晶碎片,#染料" data-out="虹彩印记" data-note="7 个染料，颜色随意；做出来只有 1 点耐久"></div>
+    <div class="recipe" data-name="补充耐久" data-l="虹彩印记,魔金之核" data-out="虹彩印记" data-note="每个魔金之核补 1 点"></div>
+    <div class="recipe" data-name="换回魔金之核" data-l="虹彩印记" data-out="魔金之核" data-note="印记扣 1 点耐久后留在工作台里"></div>
+  </div>
+</section>
+
+<section id="mobfarm" data-g="刷怪" data-t="挂机刷怪">
+  <h2><span class="n">09</span>挂机刷怪</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/volunteer_watcher.png" alt=""></td><td>挂机志愿者</td><td>假人。玩家模式会加载区块、让怪刷新；仇恨模式会把怪引过来。</td></tr>
+    <tr><td><img class="ico" src="img/origold_sawblade_mount.png" alt=""></td><td>金源圆锯刃槽</td><td>装上刀刃和攻击器后，用电自动砍刀刃所在格子里的生物。</td></tr>
+    <tr><td><img class="ico" src="img/circular_sawblade.png" alt=""></td><td>圆锯刃片</td><td>装在刃槽的面上变成刀刃；也能当攻击器（很耐用），或者拿在手上砍（攻击 6，不掉耐久，不能附魔）。最多 64 点耐久。</td></tr>
+  </table></div>
+  <p>怎么搭配见 <a href="mechanics.html#farm">挂机刷怪</a>。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="挂机志愿者" data-l="标靶,盔甲架,钻石" data-out="挂机志愿者"></div>
+    <div class="recipe" data-name="挂机志愿者（古金极锻）" data-l="测伤志愿者,钻石" data-out="挂机志愿者" data-note="装了古金极锻才有这个配方"></div>
+    <div class="recipe" data-name="金源圆锯刃槽" data-l="金块,切石机,金源齿轮" data-out="金源圆锯刃槽"></div>
+    <div class="recipe" data-name="圆锯刃片" data-r="铁锭,铁锭,铁锭|铁锭,铁块,铁锭|铁锭,铁锭,铁锭" data-out="圆锯刃片" data-note="做出来只有 1 点耐久"></div>
+    <div class="recipe" data-name="补充耐久" data-l="圆锯刃片,铁块" data-out="圆锯刃片" data-note="每个铁块补 1 点"></div>
+  </div>
+</section>
+
+  <footer>金源工艺：工业时代 · OriGolds: Industrialized Age — <a href="../">阿秋的小仓库</a></footer>
+  </main>
+  <aside class="outline"><div class="box" id="outline"></div></aside>
+</div>
+<script src="/mc/mc.js"></script>
+<script src="../OriGolds/wiki.js"></script>
+</body>
+</html>

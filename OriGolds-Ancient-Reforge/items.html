@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物品图鉴 · 古金极锻WIKI - 阿秋的小仓库</title>
+<meta name="description" content="金源工艺：古金极锻（OriGolds: Ancient Reforge）的物品、合成表和赋源玩法">
+<link rel="icon" type="image/png" href="../img/favicon-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="../img/favicon-white.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:title" content="金源工艺：古金极锻 · 物品图鉴">
+<meta property="og:image" content="../img/origolds-ar.webp">
+<meta name="updated" content="2026-12-04T18:53:27Z">
+<link rel="stylesheet" href="../OriGolds/wiki.css">
+<link rel="stylesheet" href="/mc/mc.css">
+</head>
+<body data-cat="item" data-mod="金源工艺：古金极锻" data-cats="item,mech">
+<header class="top">
+  <a class="brand" href="../">←<span class="full"> 阿秋的<b>小仓库</b></span></a>
+  <button class="icon-btn" id="tocBtn" type="button">目录</button>
+  <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"></button>
+</header>
+<aside class="side" id="toc"></aside>
+<div class="shade" id="shade"></div>
+
+<div class="doc">
+  <main>
+  <div class="head">
+    <img src="../img/origolds-ar.webp" alt="">
+    <div class="txt">
+      <div class="kicker">ORIGOLDS: ANCIENT REFORGE · 物品图鉴</div>
+      <h1>金源工艺：古金极锻</h1>
+      <p>为《金源工艺》添加了后期玩法和一大堆实（超）用（标）的小道具。体验随机数的乐，感受道具赛的爽！</p>
+    </div>
+  </div>
+
+<section id="intro" data-g="开始" data-t="关于古金极锻">
+  <h2><span class="n">00</span>关于古金极锻</h2>
+  <p>古金极锻是《<a href="../OriGolds/">金源工艺</a>》的附属模组，主要有这些内容：</p>
+  <ul>
+    <li><b>赋源</b>：拆掉镀金 <span class="lv">III</span> 装备得到破损金源部件，在金源装配站里抽随机词条，再用铁砧装回装备上。</li>
+    <li><b>勋章和符文</b>：放在背包里就生效的被动道具，闪避、冲刺、改重力、加速、吸血……</li>
+    <li><b>永不消耗的道具</b>：永恒药水、终末之影珍珠、复苏图腾、虚空箭袋、自循环附魔之瓶。</li>
+    <li><b>其他小道具</b>：异界行囊、钩爪弩炮、测伤志愿者、无线红石。</li>
+  </ul>
+  <p>弹药顺序、贪婪符文的掉落规则、按键、指令这些写在<a href="mechanics.html">模组机制</a>那一栏。</p>
+  <h3>支持的版本</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Minecraft</th><th>加载器</th></tr>
+    <tr><td>1.21.1</td><td>NeoForge</td></tr>
+    <tr><td>26.1.2</td><td>NeoForge</td></tr>
+    <tr><td>26.3</td><td>NeoForge</td></tr>
+  </table></div>
+  <ul>
+    <li><b>要先装金源工艺</b>（1.1.4 或更高）；<b>客户端和服务端都要装</b>。</li>
+    <li>懒得分别下载的话，可以装<b>金源工艺 · 合</b>，一个 jar 包含金源工艺、古金极锻和工业时代。</li>
+    <li>拿到第一个金锭后，本模组的配方全部解锁，在工作台的配方书里都能找到。</li>
+  </ul>
+  <div class="tip blue"><b>说明</b>　本页按 <b>1.3.3</b> 版写，数值都是从模组代码里核对的。</div>
+</section>
+
+<section id="infusion" data-g="赋源" data-t="赋源流程">
+  <h2><span class="n">01</span>赋源流程</h2>
+  <p class="sub">给镀金 <span class="lv">III</span> 装备加上额外的属性词条。</p>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/broken_origold_part.png" alt=""></td><td>破损金源部件</td><td>拆镀金 <span class="lv">III</span> 装备得到，放进金源装配站赋源。</td></tr>
+    <tr><td><img class="ico" src="img/origold_assembly_station.png" alt=""></td><td>金源装配站</td><td>给破损金源部件赋源。</td></tr>
+    <tr><td><img class="ico" src="img/broken_origold_part.png" alt=""></td><td>赋源金源部件</td><td>带三条词条，在铁砧上和镀金 <span class="lv">III</span> 装备合在一起。</td></tr>
+  </table></div>
+  <h3>1. 拆出破损金源部件</h3>
+  <p>任意一件<b>镀金 <span class="lv">III</span></b> 的装备 + 一个圆石（或深板岩圆石、黑石这类石质合成材料），得到 <b>2 个</b>破损金源部件。<b>装备会被用掉</b>。</p>
+  <h3>2. 在金源装配站赋源</h3>
+  <ul>
+    <li>把破损金源部件放进装配站，右边出现三张词条卡片。</li>
+    <li>点一张卡片，部件变成<b>赋源金源部件</b>：一定带你点的那条词条，另外两条随机。不花经验，也不花材料。</li>
+    <li>每条词条的数值分四档，详见<a href="#traits">词条</a>。</li>
+  </ul>
+  <h3>3. 用铁砧装到装备上</h3>
+  <ul>
+    <li>铁砧左边放<b>镀金 <span class="lv">III</span></b> 装备，右边放赋源金源部件，花 1 级经验。</li>
+    <li>一件装备最多三条词条。已有的词条不会被挤掉；同一种词条取较高的值；装备已经有三条时，新部件只能加强同种词条。</li>
+    <li>词条只在镀金 <span class="lv">III</span> 的装备上生效。</li>
+  </ul>
+  <h3>把词条拆下来</h3>
+  <ul>
+    <li><b>词条提取</b>：带词条的装备 + 一个没赋源的破损金源部件，得到带着这些词条的赋源金源部件，装备还给你（词条清空）。</li>
+    <li><b>词条清除</b>：工作台里只放一件带词条的装备，直接清空它的词条（词条没了）。</li>
+  </ul>
+  <h3>洗掉镀金</h3>
+  <p>手持镀金装备右键装水的炼药锅，镀金等级 −1，用掉一层水。<b>带词条的装备不能洗</b>，先把词条拆下来。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="破损金源部件" data-l="镀金 III 装备=#装备,#圆石" data-out="破损金源部件 ×2" data-note="装备会被用掉"></div>
+    <div class="recipe" data-name="金源装配站" data-r=",魔金之核,|钻石,附魔台,钻石|金锭,锻造台,金锭" data-out="金源装配站"></div>
+    <div class="recipe" data-name="词条提取" data-l="带词条的装备=#装备,破损金源部件" data-out="赋源金源部件=ar:broken_origold_part" data-note="装备返还，词条清空"></div>
+    <div class="recipe" data-name="词条清除" data-l="带词条的装备=#装备" data-out="没有词条的装备=#装备"></div>
+  </div>
+</section>
+
+<section id="traits" data-t="词条">
+  <h2><span class="n">02</span>词条</h2>
+  <p class="sub">一共 7 种，用 <code>/orimodify</code> 改词条时用括号里的名字。</p>
+  <div class="tablewrap"><table>
+    <tr><th>词条</th><th>数值范围</th><th>效果</th></tr>
+    <tr><td><b>攻击</b>（<code>atk</code>）</td><td>20% ~ 100%</td><td>手持时攻击伤害 ×(1 + 数值)；弓弩射出的箭也一样</td></tr>
+    <tr><td><b>暴伤</b>（<code>critdmg</code>）</td><td>20% ~ 100%</td><td>暴击倍率加上这个数值（原本 1.5 倍，+50% 就是 2 倍）；远程武器在空中射出的暴击箭也算</td></tr>
+    <tr><td><b>耐久</b>（<code>dur</code>）</td><td>20% ~ 100%</td><td>耐久上限 +数值</td></tr>
+    <tr><td><b>工具效率</b>（<code>tooleff</code>）</td><td>20% ~ 100%</td><td>挖掘速度 ×(1 + 数值)</td></tr>
+    <tr><td><b>穿甲</b>（<code>pen</code>）</td><td>10% ~ 50%</td><td>无视目标这么多的护甲减伤和附魔减伤</td></tr>
+    <tr><td><b>护甲值</b>（<code>arm</code>）</td><td>20% ~ 100%</td><td>盔甲的护甲值 +数值（按盔甲本身的护甲值算）</td></tr>
+    <tr><td><b>盔甲韧性</b>（<code>armt</code>）</td><td>20% ~ 100%</td><td>盔甲韧性 + 盔甲本身韧性 × 数值，最少 +0.2（没有韧性的盔甲也能加）</td></tr>
+  </table></div>
+  <h3>四档数值</h3>
+  <p>每条词条先按 <b>40% / 30% / 20% / 10%</b> 的概率抽档位，再在这一档的区间里随机。档位就是把数值范围平分成四段：</p>
+  <div class="tablewrap"><table class="colors">
+    <tr><th>档位</th><th>概率</th><th>多数词条</th><th>穿甲</th></tr>
+    <tr><td><span class="dot" style="background:#bbb"></span>普通（白）</td><td>40%</td><td>20% ~ 40%</td><td>10% ~ 20%</td></tr>
+    <tr><td><span class="dot" style="background:#4caf50"></span>稀有（绿）</td><td>30%</td><td>40% ~ 60%</td><td>20% ~ 30%</td></tr>
+    <tr><td><span class="dot" style="background:#9c4dcc"></span>史诗（紫）</td><td>20%</td><td>60% ~ 80%</td><td>30% ~ 40%</td></tr>
+    <tr><td><span class="dot" style="background:#e6a817"></span>传说（金）</td><td>10%</td><td>80% ~ 100%</td><td>40% ~ 50%</td></tr>
+  </table></div>
+  <div class="tip"><b>保底</b>　每次赋源至少有一条<b>史诗或以上</b>。三条都没到史诗时，随机挑一条升到史诗或传说（2 : 1），只会往上升。</div>
+</section>
+
+<section id="medallions" data-g="被动道具" data-t="勋章">
+  <h2><span class="n">03</span>勋章</h2>
+  <p class="sub">放在背包任意位置（或装备着的异界行囊里）就生效。按键可以在「选项 → 按键绑定 → 金源工艺」里改。</p>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/specter_medallion.png" alt=""></td><td>幽灵勋章</td><td>双击 <span class="k">R</span>：<b>0.75 秒</b>内免疫一切伤害，冷却 2.25 秒。</td></tr>
+    <tr><td><img class="ico" src="img/assassin_medallion.png" alt=""></td><td>刺客勋章</td><td>按住 <span class="k">空格</span> 双击方向键：往那个方向冲刺。双击 <span class="k">Tab</span>：往上大跳。两个各自冷却 3 秒。</td></tr>
+    <tr><td><img class="ico" src="img/moonwalker_medallion.png" alt=""></td><td>月亮行者勋章</td><td>按住 <span class="k">空格</span> 双击潜行：<b>反转重力</b>。按住潜行双击 <span class="k">空格</span>：<b>月球重力</b>（重力 25%，最快下落速度是原版的 40%）。空中按住潜行：重力翻倍。拿着它<b>不受摔落伤害</b>。</td></tr>
+    <tr><td><img class="ico" src="img/shadow_medallion.png" alt=""></td><td>暗影勋章</td><td>上面三枚勋章的能力全都有。</td></tr>
+  </table></div>
+  <div class="recipes">
+    <div class="recipe" data-name="幽灵勋章" data-r="金块,#灵魂沙或灵魂土,金块|#灵魂沙或灵魂土,下界之星,#灵魂沙或灵魂土|金块,#灵魂沙或灵魂土,金块" data-out="幽灵勋章"></div>
+    <div class="recipe" data-name="刺客勋章" data-r="金块,红石,金块|红石,火药,红石|金块,红石,金块" data-out="刺客勋章"></div>
+    <div class="recipe" data-name="月亮行者勋章" data-r="金块,末地石,金块|末地石,龙首,末地石|金块,末地石,金块" data-out="月亮行者勋章"></div>
+    <div class="recipe" data-name="暗影勋章" data-l="幽灵勋章,刺客勋章,月亮行者勋章" data-out="暗影勋章"></div>
+  </div>
+</section>
+
+<section id="runes" data-t="符文">
+  <h2><span class="n">04</span>符文</h2>
+  <p class="sub">和勋章一样，放在背包里就生效。</p>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/swiftness_rune.png" alt=""></td><td>迅影符文</td><td>基础移速 +15%；不受灵魂沙这类方块减速；举盾、拉弓、吃喝时不减速。</td></tr>
+    <tr><td><img class="ico" src="img/greed_rune.png" alt=""></td><td>贪婪符文</td><td>击杀掉的经验翻倍；稀有掉落概率 ×10，普通掉落再多掷一次。详见<a href="mechanics.html#greed">贪婪符文的掉落</a>。</td></tr>
+    <tr><td><img class="ico" src="img/reaping_rune.png" alt=""></td><td>收割符文</td><td>目标生命低于 75% 时伤害 +12.5%，低于 50% 时 +25%。</td></tr>
+    <tr><td><img class="ico" src="img/siphon_rune.png" alt=""></td><td>虹吸符文</td><td>打中时回复自己最大生命的 5%（暴击 7.5%），每 0.45 秒最多一次。</td></tr>
+    <tr><td><img class="ico" src="img/beast_rune.png" alt=""></td><td>野兽符文</td><td>上面四枚符文的能力全都有。</td></tr>
+    <tr><td><img class="ico" src="img/evernight_ascension_emblem.png" alt=""></td><td>永夜擢升之证</td><td>暗影勋章 + 野兽符文的能力全都有。</td></tr>
+  </table></div>
+  <div class="recipes">
+    <div class="recipe" data-name="迅影符文" data-r="红石,钻石块,红石|钻石块,魔金之核,钻石块|红石,钻石块,红石" data-out="迅影符文"></div>
+    <div class="recipe" data-name="贪婪符文" data-r="绿宝石,钻石块,绿宝石|钻石块,魔金之核,钻石块|绿宝石,钻石块,绿宝石" data-out="贪婪符文"></div>
+    <div class="recipe" data-name="收割符文" data-r="下界石英,钻石块,下界石英|钻石块,魔金之核,钻石块|下界石英,钻石块,下界石英" data-out="收割符文"></div>
+    <div class="recipe" data-name="虹吸符文" data-r="黑曜石,钻石块,黑曜石|钻石块,魔金之核,钻石块|黑曜石,钻石块,黑曜石" data-out="虹吸符文"></div>
+    <div class="recipe" data-name="野兽符文" data-l="迅影符文,贪婪符文,收割符文,虹吸符文" data-out="野兽符文"></div>
+    <div class="recipe" data-name="永夜擢升之证" data-l="暗影勋章,野兽符文" data-out="永夜擢升之证"></div>
+  </div>
+</section>
+
+<section id="eternal" data-g="永不消耗" data-t="永恒药水">
+  <h2><span class="n">05</span>永恒药水</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/eternal_potion.png" alt=""></td><td>永恒药水</td><td>效果和合成用的药水一样，<b>用了不消耗</b>。有饮用、喷溅、滞留三种，跟着合成用的药水走。</td></tr>
+  </table></div>
+  <ul>
+    <li>喝一口 1.6 秒，和原版一样。</li>
+    <li>冷却 30 秒，滞留型 60 秒。</li>
+    <li>想换效果：永恒药水 + 任意一瓶药水，换成新药水的效果（不用重新做）。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="永恒药水" data-r=",魔金之核,|魔金之核,#药水,魔金之核|,魔金之核," data-out="永恒药水" data-note="水瓶也行"></div>
+    <div class="recipe" data-name="换效果" data-l="永恒药水,#药水" data-out="新效果的永恒药水=ar:eternal_potion"></div>
+  </div>
+</section>
+
+<section id="quiver" data-t="虚空箭袋">
+  <h2><span class="n">06</span>虚空箭袋</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/void_quiver.png" alt=""></td><td>虚空箭袋</td><td>装着一种箭（或烟花火箭），当作<b>无限的那种箭</b>用，射多少都不少。</td></tr>
+  </table></div>
+  <ul>
+    <li>放在背包或异界行囊里，弓、弩、钩爪弩炮都会用它（取弹药的顺序见<a href="mechanics.html#ammo">弹药顺序</a>）。</li>
+    <li>药水箭、光灵箭也能装。在合成里它也算一支箭，而且不会被用掉。</li>
+    <li>装着<b>烟花火箭</b>时：弩可以发射；对着方块右键能燃放烟花，都不消耗。提示框里能看到烟花的飞行时间和烟火之星。</li>
+    <li>想换装的东西：虚空箭袋 + 4 支同样的新箭（或烟花）。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="虚空箭袋" data-r="#箭,魔金之核,#箭|魔金之核,#箱子,魔金之核|#箭,魔金之核,#箭" data-out="虚空箭袋" data-note="四角是 4 支同样的箭或烟花火箭，装的就是它"></div>
+    <div class="recipe" data-name="换内容" data-l="虚空箭袋,新箭=#箭,新箭=#箭,新箭=#箭,新箭=#箭" data-out="装新箭的虚空箭袋=ar:void_quiver"></div>
+  </div>
+</section>
+
+<section id="others" data-t="其他永不消耗的道具">
+  <h2><span class="n">07</span>其他永不消耗的道具</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/ender_pearl.png" alt=""></td><td>终末之影珍珠</td><td>不会用掉的末影珍珠，冷却 10 秒。</td></tr>
+    <tr><td><img class="ico" src="img/totem_of_undying.png" alt=""></td><td>复苏图腾</td><td>不会用掉的不死图腾，<b>放在背包任意位置</b>都会触发，冷却 180 秒。</td></tr>
+    <tr><td><img class="ico" src="img/experience_bottle.png" alt=""></td><td>自循环附魔之瓶</td><td>右键花 10 点经验扔出一瓶；按住 <span class="k">Ctrl</span> 右键把身上的经验全部装瓶扔出（最多 32767 点）。落地后经验原样爆出来。</td></tr>
+    <tr><td><img class="ico" src="img/recovery_compass.png" alt=""></td><td>追溯指针（原版）</td><td>照样能指向死亡地点；另外右键可以<b>传送回重生点</b>，找不到安全落点时回主世界出生点，冷却 10 秒。</td></tr>
+  </table></div>
+  <div class="recipes">
+    <div class="recipe" data-name="终末之影珍珠" data-l="末影珍珠,魔金之核" data-out="终末之影珍珠"></div>
+    <div class="recipe" data-name="复苏图腾" data-r=",魔金之核,|魔金之核,不死图腾,魔金之核|,魔金之核," data-out="复苏图腾"></div>
+    <div class="recipe" data-name="自循环附魔之瓶" data-l="附魔之瓶,魔金之核" data-out="自循环附魔之瓶"></div>
+  </div>
+  <p>不死图腾、附魔之瓶本身也能合成了，见<a href="#vanilla">原版物品的新配方</a>。</p>
+</section>
+
+<section id="purse" data-g="小道具" data-t="异界行囊">
+  <h2><span class="n">08</span>异界行囊</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/otherworld_purse.png" alt=""></td><td>异界行囊</td><td>9 格随身储物，不会损坏。<b>死亡时行囊和里面的东西都不掉。</b></td></tr>
+  </table></div>
+  <ul>
+    <li>拿着行囊右键打开，点上面的「<b>装备</b>」按钮。装备后在物品栏界面里点开就能用，右键可以把行囊取下来。</li>
+    <li>装备着的行囊算背包的一部分：里面的勋章、符文、复苏图腾、虚空箭袋都照常生效。</li>
+    <li><span class="k">Shift</span> + 右键可以把行囊放在地上，右键打开。放在地上的行囊不怕爆炸，空手就能挖起来。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="异界行囊" data-r=",魔金之核,|黑曜石,收纳袋/箱子/木桶,黑曜石|,黑曜石," data-out="异界行囊"></div>
+  </div>
+</section>
+
+<section id="grapnel" data-t="钩爪弩炮">
+  <h2><span class="n">09</span>钩爪弩炮</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/grapnel_ballista.png" alt=""></td><td>钩爪弩炮</td><td>一把弩，弩能做的它都能做；射出去的箭可以当钩爪用。</td></tr>
+  </table></div>
+  <h3>操作</h3>
+  <div class="tablewrap"><table>
+    <tr><th>操作</th><th>效果</th></tr>
+    <tr><td>左键</td><td>把自己拉向箭插的位置，每秒 32 格</td></tr>
+    <tr><td>潜行 + 左键</td><td>把箭射中的生物拉过来，每秒 16 格（带血条的 Boss 拉不动）</td></tr>
+    <tr><td>潜行 + 右键</td><td>停下当前的拉拽，箭还钩着</td></tr>
+    <tr><td>潜行 + 中键</td><td>松开钩爪</td></tr>
+    <tr><td><span class="k">Ctrl</span> + 中键</td><td>开关路径预览</td></tr>
+  </table></div>
+  <h3>细节</h3>
+  <ul>
+    <li>拉人是<b>平着拉</b>的：钩点对准你发射时的高度，到了以后不会比出发时高出一截。</li>
+    <li>箭插在墙上：拉到墙边后<b>挂在墙上</b>，不会卡进墙里。潜行松手，跳跃跳开，射新的一箭也会松开。</li>
+    <li>箭插在地上：拉到离钩点最近、站得下的位置。</li>
+    <li>附魔了多重射击时，钩的是正中间那支箭。</li>
+    <li>射烟花火箭时：钩的是烟花爆炸的位置（或炸到的那只生物）；烟花飞满 128 格熄灭就没钩到。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="钩爪弩炮" data-r=",钓鱼竿,|,魔金之核,|,弩," data-out="钩爪弩炮"></div>
+  </div>
+</section>
+
+<section id="dummy" data-t="测伤志愿者">
+  <h2><span class="n">10</span>测伤志愿者</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/volunteer_dummy.png" alt=""></td><td>测伤志愿者</td><td>放下后是一只打不死的村民靶子，头顶显示过去 3 秒的 DPS 和最近一次的伤害。潜行 + 右键收回物品。</td></tr>
+    <tr><td><img class="ico" src="img/unvolunteer_dummy.png" alt=""></td><td>测伤不愿者</td><td>彩蛋：测伤志愿者被闪电劈了会变成它，长得像女巫，照样能测伤，收回来是「测伤不愿者」。</td></tr>
+  </table></div>
+  <div class="recipes">
+    <div class="recipe" data-name="测伤志愿者" data-l="标靶,盔甲架" data-out="测伤志愿者"></div>
+  </div>
+</section>
+
+<section id="wireless" data-t="无线红石">
+  <h2><span class="n">11</span>无线红石</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td><img class="ico" src="img/origold_wireless_connector.png" alt=""></td><td>金源无线连接装置</td><td>在两个方块之间连一条<b>单向</b>的无线红石线路，可以跨维度。操作距离 32 格。</td></tr>
+    <tr><td><img class="ico" src="img/origold_remote_switch.png" alt=""></td><td>金源无线遥控开关</td><td>绑定一个方块后远程使用：拉杆、按钮这类会被按一下；其他方块会输出 15 级红石信号，再用一次关掉。</td></tr>
+  </table></div>
+  <h3>无线连接装置</h3>
+  <ol>
+    <li>手持它按 <span class="k">Shift</span> + 中键，打开<b>显示模式</b>（下面的操作都要在显示模式里做）。</li>
+    <li><span class="k">Shift</span> + 左键选起点，<span class="k">Shift</span> + 右键选终点，连出一条线路。起点的红石信号会传到终点。</li>
+    <li>鼠标指着一条线路：<span class="k">Delete</span> 删除，<span class="k">Backspace</span> 反转方向。</li>
+    <li><span class="k">Ctrl</span> + <span class="k">Z</span> / <span class="k">Ctrl</span> + <span class="k">Y</span> 撤销 / 重做。</li>
+  </ol>
+  <h3>无线遥控开关</h3>
+  <ol>
+    <li><span class="k">Shift</span> + 左键一个方块，绑定它。</li>
+    <li>之后右键使用，就会远程操作那个方块。</li>
+    <li>手持时潜行 + 中键打开显示模式，鼠标指着绑定框按 <span class="k">Delete</span> 解除绑定。<span class="k">Ctrl</span> + <span class="k">Z</span> / <span class="k">Ctrl</span> + <span class="k">Y</span> 也能撤销 / 重做。</li>
+  </ol>
+  <p>线路会跟着结构方块一起保存和放置。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="金源无线连接装置" data-r=",魔金之核,|,红石块,|,木棍," data-out="金源无线连接装置"></div>
+    <div class="recipe" data-name="金源无线遥控开关" data-l="拉杆,红石块,魔金之核" data-out="金源无线遥控开关"></div>
+  </div>
+</section>
+
+<section id="vanilla" data-g="附录" data-t="原版物品的新配方">
+  <h2><span class="n">12</span>原版物品的新配方</h2>
+  <div class="recipes">
+    <div class="recipe" data-name="附魔之瓶" data-l="水瓶=potion,青金石块,绿宝石块" data-out="附魔之瓶"></div>
+    <div class="recipe" data-name="不死图腾" data-r="金锭,金块,金锭|绿宝石,绿宝石块,绿宝石|,绿宝石," data-out="不死图腾"></div>
+    <div class="recipe" data-name="灵魂沙" data-l="紫水晶碎片,#灵魂沙底座" data-out="灵魂沙"></div>
+  </div>
+</section>
+
+<section id="advancements" data-t="进度">
+  <h2><span class="n">13</span>进度</h2>
+  <div class="tablewrap"><table class="items">
+    <tr><td>金源启示</td><td>获得金锭（解锁本模组所有配方）</td></tr>
+    <tr><td>赋源师</td><td>在金源装配站上为破损金源部件赋源</td></tr>
+    <tr><td>幽影初现</td><td>获得幽灵勋章</td></tr>
+    <tr><td>锋刃之选</td><td>获得刺客勋章</td></tr>
+    <tr><td>实验性重力调整</td><td>获得月亮行者勋章</td></tr>
+    <tr><td>暗影相随</td><td>获得暗影勋章</td></tr>
+    <tr><td>疾影如风</td><td>获得迅影符文</td></tr>
+    <tr><td>无底贪欲</td><td>获得贪婪符文</td></tr>
+    <tr><td>得寸进尺</td><td>获得收割符文</td></tr>
+    <tr><td>“汲”所不欲，强施于人</td><td>获得虹吸符文</td></tr>
+    <tr><td>兽性之纹</td><td>获得野兽符文</td></tr>
+    <tr><td>永夜擢升</td><td>获得永夜擢升之证</td></tr>
+  </table></div>
+</section>
+
+  <footer>金源工艺：古金极锻 · OriGolds: Ancient Reforge — <a href="../">阿秋的小仓库</a> · <a href="https://github.com/LW-Arqiu1shz/OriGolds-Ancient-Reforge" target="_blank" rel="noopener">GitHub</a></footer>
+  </main>
+  <aside class="outline"><div class="box" id="outline"></div></aside>
+</div>
+<script src="/mc/mc.js"></script>
+<script src="../OriGolds/wiki.js"></script>
+</body>
+</html>

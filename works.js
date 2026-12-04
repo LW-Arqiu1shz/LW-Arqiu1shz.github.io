@@ -19,7 +19,7 @@
  *   series   小分类名（比如 "金源工艺系列"），选了分区后小分类栏按它列；不写就归到「未分类」
  *            软件写做给谁/哪一类（如 "桌面小帮手"），插件写给哪个软件做的（如 "EchoMusic"）
  *   links    额外的按钮：[{ text: "按钮文字", url: "链接" }]
- *   wiki     这个作品的攻略页（网站里的路径，比如 "solapocalypsis/"），点卡片直接进这里，置顶大图也点进这里
+ *   wiki     这个作品的攻略页（网站里的路径，比如 "Solapocalypsis/"；文件夹名按模组英文名的大小写，冒号和空格写成横杠），点卡片直接进这里，置顶大图也点进这里
  */
 const WORKS = [
   // ---------- 焚于烈日之下 ----------
@@ -27,7 +27,7 @@ const WORKS = [
     id: "solapocalypsis", type: "mod", modid: "solapocalypsis", status: "dev", featured: true,
     name: "焚于烈日之下", en: "Solapocalypsis",
     desc: "太阳失稳，即将焚尽世界。作为「磁极灯塔计划」最后的参与者，实验助手，活下去，拯救这个世界吧。",
-    cover: "img/solapocalypsis.webp", banner: "img/hero.webp", wiki: "solapocalypsis/",
+    cover: "img/solapocalypsis.webp", banner: "img/hero.webp", wiki: "Solapocalypsis/",
     versions: { NeoForge: ["26.1.2"] },
   },
 
@@ -52,21 +52,21 @@ const WORKS = [
     id: "origolds", type: "mod", modid: "origolds", mcmod: 30435, status: "released", series: "金源工艺系列",
     name: "金源工艺", en: "OriGolds",
     desc: "让金制装备不再垃圾，让镀金大法重出江湖，让附魔苹果成功复活。让金子再次伟大！",
-    cover: "img/origolds.webp", repo: "OriGolds", wiki: "origolds/",
+    cover: "img/origolds.webp", repo: "OriGolds", wiki: "OriGolds/",
     versions: { NeoForge: ["1.21.1", "26.1.2", "26.3"] },
   },
   {
     id: "origolds-ar", type: "mod", modid: "origolds_ar", mcmod: 30436, status: "released", series: "金源工艺系列",
     name: "金源工艺：古金极锻", en: "OriGolds: Ancient Reforge",
     desc: "为《金源工艺》添加了后期玩法和一大堆实（超）用（标）的小道具。体验随机数的乐，感受道具赛的爽！",
-    cover: "img/origolds-ar.webp", repo: "OriGolds-Ancient-Reforge", wiki: "origolds-ar/",
+    cover: "img/origolds-ar.webp", repo: "OriGolds-Ancient-Reforge", wiki: "OriGolds-Ancient-Reforge/",
     versions: { NeoForge: ["1.21.1", "26.1.2", "26.3"] },
   },
   {
     id: "origolds-ia", type: "mod", modid: "origolds_ia", mcmod: 32025, status: "released", series: "金源工艺系列",
     name: "金源工艺：工业时代", en: "OriGolds: Industrial Age",
     desc: "以金源工艺之力，自动化整个世界！",
-    cover: "img/origolds-ia.webp", repo: "OriGolds-Industrialized-Age", wiki: "origolds-ia/",
+    cover: "img/origolds-ia.webp", repo: "OriGolds-Industrialized-Age", wiki: "OriGolds-Industrialized-Age/",
     versions: { NeoForge: ["1.21.1", "26.1.2", "26.3"] },
   },
   {

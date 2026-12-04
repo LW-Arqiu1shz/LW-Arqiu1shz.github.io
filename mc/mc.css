@@ -1,0 +1,54 @@
+/* 四个 WIKI 共用：游戏里工作台样子的合成表、物品格子、悬停提示（配合 /mc/mc.js） */
+.recipes{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+.recipe{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.recipe .name{font-weight:700;font-size:14px}
+.recipe .tag{font-weight:400;color:var(--faint);margin-left:6px;font-size:12.5px}
+.recipe .note{font-size:12.5px;color:var(--dim);max-width:250px}
+.mc{--s:40px;display:flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 12px;background:#c6c6c6;
+  border:3px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #000;border-radius:3px;margin:2px}
+.mc .grid{display:grid;grid-template-columns:repeat(3,var(--s));grid-auto-rows:auto;gap:0}
+.mc .smith{display:flex}
+.slot{position:relative;width:var(--s);height:var(--s);background:#8b8b8b;border:2px solid;border-color:#373737 #fff #fff #373737;display:block;flex-shrink:0}
+.slot.big{width:calc(var(--s) + 12px);height:calc(var(--s) + 12px)}
+.slot .it{position:absolute;inset:2px;display:block}
+.slot .it.cyc{visibility:hidden}.slot .it.cyc.on{visibility:visible}
+.slot img{width:100%;height:100%;display:block;image-rendering:auto}
+.slot a.it:hover{background:rgba(255,255,255,.35)}
+.slot .txt{display:grid;place-items:center;height:100%;font-size:10px;line-height:1.1;text-align:center;color:#3f3f3f;overflow:hidden}
+.slot .cnt{position:absolute;right:1px;bottom:-1px;color:#fff;font:700 15px/1 monospace;text-shadow:2px 2px 0 #3f3f3f;pointer-events:none}
+.slot .gl{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--ic) center/100% no-repeat;mask:var(--ic) center/100% no-repeat;
+  background:linear-gradient(115deg,transparent 30%,rgba(190,120,255,.55) 45%,rgba(140,90,255,.25) 55%,transparent 70%) 0 0/300% 100%;
+  mix-blend-mode:screen;animation:glint 3s linear infinite}
+@keyframes glint{from{background-position:100% 0}to{background-position:-200% 0}}
+.mc .arr{width:30px;height:22px;flex-shrink:0;background:#8b8b8b;clip-path:polygon(0 35%,55% 35%,55% 0,100% 50%,55% 100%,55% 65%,0 65%)}
+.mc .furn{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mc .fire{width:18px;height:18px;background:#8b8b8b;clip-path:polygon(50% 0,70% 35%,85% 25%,90% 70%,70% 100%,30% 100%,10% 70%,20% 40%,35% 50%)}
+.mctip{position:fixed;z-index:50;display:none;pointer-events:none;background:rgba(16,0,16,.94);color:#fff;padding:5px 8px 6px;font-size:13.5px;line-height:1.35;
+  border:2px solid #25015b;outline:1px solid rgba(16,0,16,.94);border-radius:2px;white-space:nowrap}
+.mctip small{display:block;color:#5555ff;font-style:italic;font-size:12px}
+@media (max-width:600px){.mc{--s:36px;gap:7px;padding:8px}.mc .arr{width:24px}}
+
+/* 标题下面的「上次更改」（mc.js 的 updated） */
+.updated{margin:4px 0 0;font-size:13px;color:var(--faint)}
+.head .updated{color:#e8cfc0;opacity:.85}
+
+/* 顶栏搜索框（mc.js 的 MC.search） */
+.search{position:relative;flex:1;max-width:360px;min-width:0;margin-right:auto}
+.search input{width:100%;height:36px;padding:0 34px 0 34px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:14px;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search > svg{position:absolute;left:10px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.search kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:12px/1.4 ui-monospace,Consolas,monospace;color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:0 5px;pointer-events:none}
+.search input:focus ~ kbd{display:none}
+.search-res{position:absolute;top:calc(100% + 6px);left:0;width:max(100%,380px);max-height:min(460px,70vh);overflow-y:auto;z-index:30;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:6px}
+.search-res a{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;color:var(--fg);text-decoration:none;line-height:1.4}
+.search-res a.on,.search-res a:hover{background:var(--accent-soft)}
+.search-res img{width:24px;height:24px;flex-shrink:0;margin-top:1px}
+.search-res span{min-width:0}
+.search-res b{display:block;font-size:14px}
+.search-res small{display:block;font-size:12px;color:var(--faint)}
+.search-res em{display:block;font-style:normal;font-size:12.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-res mark{background:none;color:var(--accent-fg);font-weight:700}
+.search-res .none{padding:10px;color:var(--faint);font-size:14px}
+@media (max-width:600px){.search kbd{display:none}.search input{padding-right:8px}.search input::placeholder{color:transparent}
+  .search:focus-within{position:absolute;left:10px;right:10px;top:12px;max-width:none;z-index:25}.search:focus-within input::placeholder{color:var(--faint)}.search-res{position:fixed;left:8px;right:8px;top:calc(var(--nav,64px) + 4px);width:auto}}

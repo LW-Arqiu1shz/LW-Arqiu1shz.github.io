@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模组机制 · 金源工艺WIKI - 阿秋的小仓库</title>
+<meta name="description" content="金源工艺（OriGolds）的金装备数值、镀金效果和战斗机制改动">
+<link rel="icon" type="image/png" href="../img/favicon-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="../img/favicon-white.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:title" content="金源工艺 · 模组机制">
+<meta property="og:image" content="../img/origolds.webp">
+<meta name="updated" content="2026-12-04T18:53:27Z">
+<link rel="stylesheet" href="wiki.css">
+<link rel="stylesheet" href="/mc/mc.css">
+</head>
+<body data-mod="金源工艺" data-cat="mech">
+<header class="top">
+  <a class="brand" href="../">←<span class="full"> 阿秋的<b>小仓库</b></span></a>
+  <button class="icon-btn" id="tocBtn" type="button">目录</button>
+  <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"></button>
+</header>
+<aside class="side" id="toc"></aside>
+<div class="shade" id="shade"></div>
+
+<div class="doc">
+  <main>
+  <div class="head">
+    <img src="../img/origolds.webp" alt="">
+    <div class="txt">
+      <div class="kicker">ORIGOLDS · 模组机制</div>
+      <h1>金源工艺</h1>
+      <p>金装备数值、镀金效果，还有暴击、远程武器、无敌帧这些战斗改动。</p>
+    </div>
+  </div>
+
+<section id="gold-tools" data-g="金装备" data-t="金工具与武器">
+  <h2><span class="n">00</span>金工具与武器</h2>
+  <p class="sub">所有金工具的耐久都提高到 <b>520</b>（原版 32），比铁工具（250）还耐用。</p>
+  <div class="tablewrap"><table>
+    <tr><th>物品</th><th>耐久</th><th>攻击力</th><th>攻击速度</th></tr>
+    <tr><td>金剑</td><td>32 → <b>520</b></td><td>4 → <b>6.5</b></td><td>1.6</td></tr>
+    <tr><td>金镐</td><td>32 → <b>520</b></td><td>2 → <b>4.5</b></td><td>1.2</td></tr>
+    <tr><td>金斧</td><td>32 → <b>520</b></td><td>7 → <b>8</b></td><td>1.0</td></tr>
+    <tr><td>金锹</td><td>32 → <b>520</b></td><td>2.5 → <b>5</b></td><td>1.0</td></tr>
+    <tr><td>金锄</td><td>32 → <b>520</b></td><td>1</td><td>4.0 → <b>3.0</b></td></tr>
+  </table></div>
+  <ul>
+    <li><b>金镐</b>能挖的东西和铁镐一样（钻石矿、金矿、红石矿……），挖掘速度还是金工具那么快。</li>
+  </ul>
+  <h3>金矛（仅 26.1.2 / 26.3）</h3>
+  <ul>
+    <li>耐久 <b>520</b>，攻击力 <b>3.5</b>，攻击速度 <b>1.0</b>。</li>
+    <li>冲锋伤害倍率从 0.7 提高到 <b>1.02</b>。</li>
+  </ul>
+</section>
+
+<section id="gold-armor" data-t="金盔甲">
+  <h2><span class="n">01</span>金盔甲</h2>
+  <p class="sub">耐久变成原版的 <b>3 倍</b>，护甲值也提高了，全套 17 点（原版 11 点）。</p>
+  <div class="tablewrap"><table>
+    <tr><th>部位</th><th>耐久</th><th>护甲值</th></tr>
+    <tr><td>金头盔</td><td>77 → <b>231</b></td><td>2 → <b>3</b></td></tr>
+    <tr><td>金胸甲</td><td>112 → <b>336</b></td><td>5 → <b>7</b></td></tr>
+    <tr><td>金护腿</td><td>105 → <b>315</b></td><td>3 → <b>5</b></td></tr>
+    <tr><td>金靴子</td><td>91 → <b>273</b></td><td>1 → <b>2</b></td></tr>
+    <tr><td><b>全套</b></td><td></td><td>11 → <b>17</b></td></tr>
+  </table></div>
+</section>
+
+<section id="gild-stats" data-g="镀金" data-t="镀金效果">
+  <h2><span class="n">02</span>镀金效果</h2>
+  <p class="sub">镀金等级越高，加成越多。怎么镀金看<a href="items.html#gilding">物品图鉴 → 怎么镀金</a>。</p>
+  <h3>武器和工具</h3>
+  <div class="tablewrap"><table>
+    <tr><th>镀金等级</th><th>耐久上限</th><th>攻击伤害</th><th>挖掘速度</th></tr>
+    <tr><td><span class="lv">I</span></td><td>+25%（至少 250）</td><td>×1.25</td><td>+25%</td></tr>
+    <tr><td><span class="lv">II</span></td><td>+50%（至少 250）</td><td>×1.5</td><td>+50%</td></tr>
+    <tr><td><span class="lv">III</span></td><td>+100%（至少 500）</td><td>×2</td><td>+100%</td></tr>
+  </table></div>
+  <ul>
+    <li>攻击伤害的倍率乘在<b>整段伤害</b>上：力量、虚弱、锋利、亡灵杀手、节肢杀手、穿刺、重锤的下落伤害和致密……这些加成都会一起被放大，而不是在镀金之后再平加。</li>
+    <li>比如镀金 III 的金剑（6.5 攻击）+ 力量 II（+6）：(6.5 + 6) × 2 = <b>25</b>。</li>
+  </ul>
+  <h3>弓和弩</h3>
+  <ul>
+    <li>耐久上限和射出去的伤害按上面同样的比例提高（I / II / III：+25% / +50% / +100%）。</li>
+    <li>物品提示里会写「射弹伤害」：弓按满蓄力 6 点算，弩按 9 点算，再乘镀金倍率。这只是参考值，实际伤害照原版结算（会有浮动）。</li>
+  </ul>
+  <h3>盔甲</h3>
+  <p>盔甲镀金<b>不加耐久上限</b>，改成两种效果：</p>
+  <ul>
+    <li><b>耐久掉得更慢</b>：每件盔甲自己算。</li>
+  </ul>
+  <div class="tablewrap"><table>
+    <tr><th>镀金等级</th><th>耐久消耗</th></tr>
+    <tr><td><span class="lv">I</span></td><td>和原来一样</td></tr>
+    <tr><td><span class="lv">II</span></td><td>约原来的 1/2.25</td></tr>
+    <tr><td><span class="lv">III</span></td><td>原来的 1/4</td></tr>
+  </table></div>
+  <ul>
+    <li><b>受到的伤害更少</b>：四件盔甲的镀金等级<b>加起来除以 4</b>（向下取整），得到一个「护体等级」。护甲、保护附魔都算完之后，再按护体等级减伤：</li>
+  </ul>
+  <div class="tablewrap"><table>
+    <tr><th>护体等级</th><th>举例</th><th>受到的伤害</th></tr>
+    <tr><td>0</td><td>四件加起来不到 4 级</td><td>不变</td></tr>
+    <tr><td>1</td><td>全套镀金 I</td><td>−12.5%</td></tr>
+    <tr><td>2</td><td>全套镀金 II</td><td>−25%</td></tr>
+    <tr><td>3</td><td>全套镀金 III</td><td><b>−50%</b></td></tr>
+  </table></div>
+  <div class="tip"><b>注意</b>　减伤要四件一起凑：只穿一件镀金 III（3 ÷ 4 = 0）是没有减伤的，得四件加起来到 4 级才开始生效。</div>
+</section>
+
+<section id="gild-high" data-t="更高的镀金等级">
+  <h2><span class="n">03</span>更高的镀金等级</h2>
+  <p>生存里最高只能镀到 <span class="lv">III</span>。用指令（或者附属模组）可以把镀金改到 <b>4～255 级</b>：</p>
+  <ul>
+    <li>4 级起，每升一级加成继续往上加：4～39 级每级 +100%，40～75 级每级 +150%，之后越来越多。</li>
+    <li>盔甲的护体等级在 3 级以后，<b>每多 36 级，受到的伤害再减半</b>。</li>
+    <li>物品提示里 10 级以内用罗马数字显示，11 级起直接显示数字。</li>
+  </ul>
+</section>
+
+<section id="crit" data-g="战斗" data-t="近战暴击">
+  <h2><span class="n">04</span>近战暴击</h2>
+  <ul>
+    <li>原版暴击只放大武器本身的伤害，锋利这类附魔加的伤害不吃暴击。现在<b>附魔伤害也一起 ×1.5</b>。</li>
+    <li>用横扫打到的其他目标不受影响。</li>
+  </ul>
+</section>
+
+<section id="ranged" data-t="远程武器">
+  <h2><span class="n">05</span>远程武器</h2>
+  <h3>空中暴击</h3>
+  <ul>
+    <li>玩家在<b>空中</b>射出的箭，打中时伤害 <b>×1.5</b>。跳起来、往下掉、鞘翅滑翔、创造模式飞行都算。</li>
+    <li>骑着东西、在水里、爬梯子的时候不算。</li>
+    <li>看的是<b>松手射出那一刻</b>人在不在空中，箭飞多远都不影响。</li>
+    <li>只对玩家射的箭有效，骷髅、掠夺者、发射器还是原版。</li>
+  </ul>
+  <h3>投掷三叉戟</h3>
+  <ul>
+    <li>扔出去的三叉戟也吃<b>力量、虚弱</b>，加法和近战一样；也能触发空中暴击，也吃镀金倍率。</li>
+    <li>三叉戟命中时劈下来的引雷闪电，伤害也跟着力量、攻击力加成和镀金倍率一起放大（不吃暴击）。</li>
+  </ul>
+</section>
+
+<section id="iframes" data-t="无敌帧">
+  <h2><span class="n">06</span>无敌帧</h2>
+  <p>原版生物受伤后有 0.5 秒无敌，这段时间里<b>所有</b>伤害都会被挡掉。现在改成：</p>
+  <ul>
+    <li><b>不同玩家</b>的伤害各算各的：两个人一起打同一只怪，不会互相吞伤害。</li>
+    <li><b>不同类型</b>的伤害各算各的：近战、箭、着火、岩浆……互不影响。比如怪物着火时你砍它，砍的伤害不会被火焰的无敌帧挡住。</li>
+    <li>同一个玩家的同一类伤害还是原版规则。生物、环境造成的伤害也照原版。</li>
+  </ul>
+</section>
+
+<section id="multishot" data-t="多重射击">
+  <h2><span class="n">07</span>多重射击</h2>
+  <ul>
+    <li>射出去的几发之间的<b>角度减半</b>（10° → 5°），离得近的目标更容易几发都打中。</li>
+    <li>同一次射出的几发<b>可以连续命中同一个目标</b>，不会被无敌帧挡掉。第一发造成全额伤害，后面命中的每发<b>伤害减半</b>，也不会刷新目标的无敌帧。</li>
+    <li>不管多重射击几级，一次发射<b>只扣一次耐久</b>（和不带多重射击时一样）。</li>
+  </ul>
+  <div class="tip blue"><b>举例</b>　多重射击 I 的弩一次射 3 支箭（每支 9 伤害），三支都打中同一个目标：9 + 4.5 + 4.5 = <b>18</b>。</div>
+</section>
+
+<section id="rocket" data-t="弩射烟花">
+  <h2><span class="n">08</span>弩射烟花</h2>
+  <p class="sub">玩家用弩射出的烟花火箭（也包括附属模组里的弩类武器）完全重做了。</p>
+  <h3>伤害</h3>
+  <ul>
+    <li>不再用烟花自己的爆炸伤害，而是<b>按弩的面板算</b>：基础 <b>9</b> 点，乘弩的镀金倍率；在空中射出还有 ×1.5 空中暴击。</li>
+    <li><b>没有烟火之星</b>：只伤一个目标。直接打中生物就是它；撞到方块就伤 5 格内最近的一个。</li>
+    <li><b>有烟火之星</b>：直接打中的目标吃满伤害，5 格内的其他生物也会被炸到，离得越远伤害越低，中间隔着方块就炸不到。不会炸到自己。</li>
+    <li><b>烟火之星多于 1 个</b>：每多 1 个，对每个受伤的目标<b>额外再打一次 5% 的伤害</b>。这几下追加伤害无视无敌帧，也不会击退。</li>
+  </ul>
+  <div class="tablewrap"><table>
+    <tr><th>烟火之星</th><th>伤害几个目标</th><th>追加伤害</th><th>直接命中（镀金 0，地面）</th></tr>
+    <tr><td>0</td><td>1 个</td><td>无</td><td>9</td></tr>
+    <tr><td>1</td><td>5 格内全部</td><td>无</td><td>9</td></tr>
+    <tr><td>3</td><td>5 格内全部</td><td>2 次 × 5%</td><td>9 + 0.45 × 2 = 9.9</td></tr>
+    <tr><td>7</td><td>5 格内全部</td><td>6 次 × 5%</td><td>9 + 0.45 × 6 = 11.7</td></tr>
+  </table></div>
+  <h3>和多重射击一起用</h3>
+  <p>和箭一样：同一次射出的烟花可以连续炸同一个目标，第一发全额，后面的减半。<b>追加伤害跟着造成它的那一发走</b>：第一发的追加伤害是全额，后面几发的追加伤害也减半。</p>
+  <div class="tip blue"><b>举例</b>　多重射击 I + 7 个烟火之星，三发都炸到同一个目标：<br>
+    第一发 9 + 0.45 × 6 = 11.7，后两发各 4.5 + 0.225 × 6 = 5.85，一共 <b>23.4</b>。</div>
+  <h3>飞行</h3>
+  <ul>
+    <li>飞行速度看烟花的<b>飞行时间</b>：1 / 2 / 3 分别是每秒 <b>32 / 40 / 48</b> 格。</li>
+    <li>不会飞到一半自己炸：只在撞到方块或生物时爆炸，会穿过掉落物、矿车这些东西。飞出 128 格还没撞到就熄灭。</li>
+    <li>爆炸的火花<b>消散得比普通烟花快 4 倍</b>，不会挡视线。</li>
+  </ul>
+</section>
+
+<section id="spear" data-t="长矛冲锋">
+  <h2><span class="n">09</span>长矛冲锋（仅 26.1.2 / 26.3）</h2>
+  <ul>
+    <li>原版长矛冲锋只看武器本身的攻击力，力量、虚弱完全不算，附魔也只是最后平加。</li>
+    <li>现在<b>力量、虚弱、附魔</b>都算进攻击力，跟着冲锋速度一起放大。没有这些加成时和原版一样。</li>
+    <li>对所有长矛都有效（不只金矛），玩家和生物都一样。最后再乘镀金倍率。</li>
+  </ul>
+</section>
+
+<section id="misc" data-t="其他调整">
+  <h2><span class="n">10</span>其他调整</h2>
+  <ul>
+    <li><b>猪灵蛮兵</b>的攻击力降低 1 点。</li>
+  </ul>
+</section>
+
+<section id="command" data-g="附录" data-t="指令">
+  <h2><span class="n">11</span>指令</h2>
+  <p>需要管理员权限：</p>
+  <ul>
+    <li><code>/orimodify &lt;目标&gt; gild set &lt;等级&gt;</code>：把目标<b>主手物品</b>的镀金等级设成 0～255。</li>
+    <li><code>/orimodify &lt;目标&gt; gild add &lt;等级&gt;</code>：增加镀金等级。</li>
+    <li><code>/orimodify &lt;目标&gt; gild reduce &lt;等级&gt;</code>：降低镀金等级。</li>
+  </ul>
+  <p>设成 0 就是去掉镀金。</p>
+</section>
+
+<section id="config" data-t="配置">
+  <h2><span class="n">12</span>配置</h2>
+  <p>在模组列表里点金源工艺的「配置」就能改，也可以直接编辑 <code>config/origolds-client.toml</code>。只影响自己的画面。</p>
+  <div class="tablewrap"><table>
+    <tr><th>选项</th><th>默认</th><th>说明</th></tr>
+    <tr><td>开启镀金特效</td><td>开</td><td>镀金物品要不要显示金色光效</td></tr>
+    <tr><td>开启镀金渐变</td><td>开</td><td>光效会「呼吸」；关掉就是固定颜色</td></tr>
+    <tr><td>渐变滤镜颜色</td><td><code>#FFFF00</code></td><td>光效的颜色</td></tr>
+    <tr><td>渐变滤镜透明度</td><td>0.6</td><td>光效强度，0～1</td></tr>
+  </table></div>
+</section>
+
+<section id="addons" data-t="附属模组">
+  <h2><span class="n">13</span>附属模组</h2>
+  <p>这些模组都要先装金源工艺：</p>
+  <ul>
+    <li><b>金源工艺：古金极锻</b>：后期玩法和一大堆道具。（<a href="../OriGolds-Ancient-Reforge/">WIKI</a>）</li>
+    <li><b>金源工艺：工业时代</b>：用金源工艺的东西做自动化。（<a href="../OriGolds-Industrialized-Age/">WIKI</a>）</li>
+    <li><b>金源工艺：源金渴望</b>（开发中）：龙后流程、更高的镀金和首领。</li>
+    <li><b>金源工艺 · 合</b>：把金源工艺、古金极锻、工业时代打包成一个 jar。</li>
+  </ul>
+  <p>做附属模组的话，可以用金源工艺的<a href="https://github.com/LW-Arqiu1shz/OriGolds/blob/1.21.1NeoForge/TEXT_BROADCAST_API.md" target="_blank" rel="noopener">文本播报接口</a>在快捷栏上方显示文字，几个模组同时显示时会自动合并。</p>
+</section>
+
+  <footer>金源工艺 · OriGolds — <a href="../">阿秋的小仓库</a> · <a href="https://github.com/LW-Arqiu1shz/OriGolds" target="_blank" rel="noopener">GitHub</a></footer>
+  </main>
+  <aside class="outline"><div class="box" id="outline"></div></aside>
+</div>
+<script src="/mc/mc.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>
