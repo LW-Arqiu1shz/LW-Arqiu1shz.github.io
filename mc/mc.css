@@ -30,7 +30,7 @@
 
 /* 标题下面的「上次更改」（mc.js 的 updated） */
 .updated{margin:4px 0 0;font-size:13px;color:var(--faint)}
-.head .updated{color:#e8cfc0;opacity:.85}
+.head .updated{color:var(--dim)}
 
 /* 顶栏搜索框（mc.js 的 MC.search） */
 .search{position:relative;flex:1;max-width:360px;min-width:0;margin-right:auto}
