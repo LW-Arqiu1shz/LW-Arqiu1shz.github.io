@@ -15,7 +15,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../">←<span class="full"> 阿秋的<b>小仓库</b></span></a>
-  <nav class="tabs"><a href="./">游戏流程</a><a class="on" href="mechanics.html">游戏机制</a></nav>
+  <nav class="tabs"><a href="./">游戏流程</a><a class="on" href="mechanics.html">游戏机制</a><a href="item.html">物品</a></nav>
   <div class="title">焚于烈日之下 · 攻略</div>
   <button class="icon-btn" id="tocBtn" type="button">目录</button>
   <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"></button>
@@ -30,7 +30,7 @@
     <div class="txt">
       <div class="kicker">SOLAPOCALYPSIS · 游戏机制</div>
       <h1>焚于烈日之下</h1>
-      <p>太阳、血月、镀金、工业、磁极……东西怎么用、怎么合成，都在这里。</p>
+      <p>太阳、血月、镀金、工业、磁极……东西怎么用、怎么合成，都在这里。合成表里的物品可以点开看。</p>
     </div>
   </div>
 
@@ -56,10 +56,12 @@
     <li>海晶碎片、海晶砂粒拿来做三叉戟。</li>
   </ul>
   <div class="recipes">
-    <div class="recipe" data-name="末影珍珠" data-r=",绿宝石,|绿宝石,钻石,绿宝石|,绿宝石," data-out="末影珍珠" data-note="绿宝石主要从战利品袋开出来的绿宝石矿来"></div>
-    <div class="recipe" data-name="灵魂沙" data-l="紫水晶碎片,沙子" data-out="灵魂沙" data-note="沙子换成红沙、沙砾、泥土等也行"></div>
-    <div class="recipe" data-name="海晶碎片" data-l="铁粒,铁锭,铁锭" data-out="海晶碎片"></div>
-    <div class="recipe" data-name="海晶砂粒" data-l="铁粒,铁粒,铁锭" data-out="海晶砂粒"></div>
+    <div class="recipe" data-id="ender_pearl"></div>
+    <div class="recipe" data-id="ender_eye"></div>
+    <div class="recipe" data-id="soul_sand"></div>
+    <div class="recipe" data-id="prismarine_shard"></div>
+    <div class="recipe" data-id="prismarine_crystals"></div>
+    <div class="recipe" data-id="leather"></div>
   </div>
 </section>
 
@@ -99,8 +101,8 @@
     <li>吃完要等 1 秒才能吃下一个。</li>
   </ul>
   <div class="recipes">
-    <div class="recipe" data-name="晒伤宝" data-r="铁粒,金块,铁粒|铁粒,发光浆果,铁粒|铁粒,铁粒,铁粒" data-out="晒伤宝"></div>
-    <div class="recipe" data-name="耐晒王" data-r="铁粒,钻石块,铁粒|铁粒,发光地衣,铁粒|铁粒,铁粒,铁粒" data-out="耐晒王"></div>
+    <div class="recipe" data-id="sunburn_remedy"></div>
+    <div class="recipe" data-id="sunblock_king"></div>
   </div>
 </section>
 
@@ -117,9 +119,10 @@
   <h3>战利品袋</h3>
   <p>精英和首领会掉<b>战利品袋</b> / <b>珍贵战利品袋</b>，右键打开：几种矿石（可能有钻石和绿宝石）、下界石英、经验和附魔之瓶。</p>
   <h3>血红吊坠</h3>
-  <p>晚上用能召唤血月，血月时用能召唤首领。想多刷战利品时用。</p>
+  <p>晚上用能召唤血月，血月时用能召唤首领精英怪。想多刷战利品时用。耐久用完不会坏，和下界合金碎片一起放进工作台就能补。</p>
   <div class="recipes">
-    <div class="recipe" data-name="血红吊坠" data-r="铁链,铁链,铁链|下界合金锭,红石块,下界合金锭|,下界合金锭," data-out="血红吊坠"></div>
+    <div class="recipe" data-id="crimson_pendant"></div>
+    <div class="recipe" data-id="crimson_pendant_repair"></div>
   </div>
 </section>
 
@@ -132,8 +135,8 @@
     <li>在锻造台里放「金镀锻造模板 + 装备 + 镀板」，依次镀上 <b>镀金 I / II / III</b>。已经附魔的装备也能镀。</li>
   </ol>
   <div class="recipes">
-    <div class="recipe" data-name="魔金之核" data-r=",金块,|金块,青金石块,金块|,金块," data-out="魔金之核"></div>
-    <div class="recipe" data-name="附魔金苹果" data-l="金苹果,魔金之核" data-out="附魔金苹果"></div>
+    <div class="recipe" data-id="magigold_core"></div>
+    <div class="recipe" data-id="enchanted_golden_apple"></div>
   </div>
 </section>
 
@@ -160,9 +163,9 @@
     <li><b>不死图腾</b>可以直接用金子和绿宝石合成。</li>
   </ul>
   <div class="recipes">
-    <div class="recipe" data-name="永恒药水" data-r=",魔金之核,|魔金之核,任意药水,魔金之核|,魔金之核," data-out="永恒药水"></div>
-    <div class="recipe" data-name="复苏图腾" data-r=",魔金之核,|魔金之核,不死图腾,魔金之核|,魔金之核," data-out="复苏图腾"></div>
-    <div class="recipe" data-name="不死图腾" data-r="金锭,金块,金锭|绿宝石,绿宝石块,绿宝石|,绿宝石," data-out="不死图腾"></div>
+    <div class="recipe" data-id="eternal_potion"></div>
+    <div class="recipe" data-id="totem_of_resurrection"></div>
+    <div class="recipe" data-id="totem_of_undying"></div>
   </div>
 </section>
 
@@ -210,8 +213,8 @@
   <h2><span class="n">09</span>虹彩磁极</h2>
   <p>先合成<b>无色虹彩磁极</b>（第 10 夜以后才能合成），把它放到对应的地方，它就会转变成那种颜色；再按要求给它充能。</p>
   <div class="recipes">
-    <div class="recipe" data-name="无色虹彩磁极" data-r=",玻璃,|玻璃,磁石,玻璃|,玻璃," data-out="无色虹彩磁极"></div>
-    <div class="recipe" data-name="粉「希望」磁极" data-l="无色虹彩磁极,下界之星" data-out="粉色磁极"></div>
+    <div class="recipe" data-id="iridescent_pole"></div>
+    <div class="recipe" data-id="iridescent_pole_pink"></div>
   </div>
   <h3>八种颜色</h3>
   <div class="tablewrap"><table class="colors">
@@ -236,7 +239,7 @@
     <li>突袭里的怪伤害很高、不怕火，精英会刷在你身边 4~8 格。死了要等一会儿才能复活。</li>
   </ul>
   <div class="recipes">
-    <div class="recipe" data-name="太阳磁扰动相位共轭密钥" data-r="无色虹彩磁极,无色虹彩磁极,无色虹彩磁极|无色虹彩磁极,唱片机,无色虹彩磁极|无色虹彩磁极,无色虹彩磁极,无色虹彩磁极" data-out="密钥" data-note="8 种颜色都集齐过才能合成"></div>
+    <div class="recipe" data-id="sdpc_key"></div>
   </div>
 </section>
 
@@ -250,7 +253,7 @@
     <li><b>白天</b>对磁极核心按住 <span class="k">Shift</span> + 右键 3 秒启动。</li>
   </ul>
   <div class="recipes">
-    <div class="recipe" data-name="虹彩磁极信标" data-r="玻璃,玻璃,玻璃|玻璃,某种颜色的磁极,玻璃|黑曜石,黑曜石,黑曜石" data-out="同色信标"></div>
+    <div class="recipe" data-id="iridescent_pole_beacon"></div>
   </div>
 </section>
 
@@ -258,6 +261,7 @@
   </main>
   <aside class="outline"><div class="box" id="outline"></div></aside>
 </div>
+<script src="items.js"></script>
 <script src="wiki.js"></script>
 </body>
 </html>
