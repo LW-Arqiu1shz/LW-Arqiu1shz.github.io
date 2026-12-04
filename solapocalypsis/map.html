@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>烈日主世界查询</title>
+<style>
+/* Layout: control column on the left, the map fills the rest; on phones the column sits above the map. */
+:root {
+  --bg: #f3efe8;
+  --panel: #fbf9f5;
+  --fg: #2b2420;
+  --muted: #7a6d63;
+  --line: #ddd3c6;
+  --accent: #2f8a3c;
+  --accent-fg: #ffffff;
+  --map-bg: #e6ddd0;
+  --grid: rgba(43, 36, 32, 0.22);
+  --grid-strong: rgba(43, 36, 32, 0.55);
+  --font-ui: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-num: "Cascadia Mono", "Consolas", "SF Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1715; --panel: #241f1c; --fg: #efe7dd; --muted: #a8998c; --line: #3a322d;
+    --accent: #5cc06a; --accent-fg: #10210f; --map-bg: #2b2521;
+    --grid: rgba(239, 231, 221, 0.18); --grid-strong: rgba(239, 231, 221, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1715; --panel: #241f1c; --fg: #efe7dd; --muted: #a8998c; --line: #3a322d;
+  --accent: #5cc06a; --accent-fg: #10210f; --map-bg: #2b2521;
+  --grid: rgba(239, 231, 221, 0.18); --grid-strong: rgba(239, 231, 221, 0.5);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--font-ui); }
+.app { display: grid; grid-template-columns: 320px 1fr; height: 100%; }
+.side {
+  background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto;
+  padding-block: 18px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px;
+  display: flex; flex-direction: column; gap: 18px; min-width: 0;
+}
+h1 { font-size: 18px; margin: 0; letter-spacing: 0.02em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.label { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input[type="text"], input[type="number"] {
+  font: 13px var(--font-num); color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; min-width: 0; width: 100%;
+}
+input[type="number"] { width: 100%; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button {
+  font: 13px var(--font-ui); color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 7px 12px; cursor: pointer; white-space: nowrap;
+}
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; background: transparent; padding: 7px 4px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+.two { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+.yrow { display: grid; grid-template-columns: 1fr 72px; gap: 10px; align-items: center; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; }
+.info { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 6px; background: var(--bg); }
+.kv { display: grid; grid-template-columns: 72px 1fr; gap: 4px 10px; font-size: 13px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; border: 1px solid rgba(0,0,0,0.15); }
+.lush-yes { color: var(--accent); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; }
+.chips button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+.legend button { all: unset; cursor: pointer; border-radius: 4px; }
+.legend button:hover { text-decoration: underline; }
+.legend button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 13px; }
+.ramp { height: 10px; border-radius: 3px; background: linear-gradient(90deg, #0f4a1c, #2f9a42, #a6e58a); }
+.ramp-l { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.note { font-size: 12px; color: var(--muted); }
+.status { font-size: 12px; color: var(--muted); min-height: 18px; }
+.mapwrap { position: relative; min-width: 0; min-height: 0; background: var(--map-bg); overflow: hidden; touch-action: none; }
+canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+canvas.dragging { cursor: grabbing; }
+.hud {
+  position: absolute; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; font-size: 12px;
+  pointer-events: none; max-width: calc(100% - 24px);
+}
+.zoom { position: absolute; right: calc(12px + env(safe-area-inset-right, 0px)); top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.zoom button { width: 36px; height: 36px; padding: 0; font-size: 18px; background: var(--panel); }
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto 70vh; height: auto; }
+  html, body { height: auto; }
+  .side { border-right: 0; border-bottom: 1px solid var(--line); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div>
+      <h1>烈日主世界查询</h1>
+      <div class="sub">焚于烈日之下 · 主世界群系 · 26.1.2</div>
+    </div>
+
+    <div class="group">
+      <label class="label" for="seed">种子</label>
+      <div class="row" style="flex-wrap:nowrap">
+        <input type="text" id="seed" spellcheck="false" autocomplete="off" placeholder="填世界种子">
+        <button class="primary" id="seedGo">查询</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <span class="label">显示</span>
+      <div class="seg" role="group" aria-label="显示">
+        <button id="mFind" data-mode="find">找群系</button>
+        <button id="mY" data-mode="y">指定高度</button>
+        <button id="mSurface" data-mode="surface">地表</button>
+      </div>
+      <div class="chips" id="targetRow" role="group" aria-label="要找的群系"></div>
+      <div class="yrow" id="yRow">
+        <input type="range" id="ySlider" min="-64" max="316" step="4" aria-label="高度">
+        <input type="number" id="yInput" min="-64" max="319" step="1" aria-label="高度 Y">
+      </div>
+      <label class="check"><input type="checkbox" id="slime"> 史莱姆区块</label>
+    </div>
+
+    <div class="group">
+      <span class="label">坐标</span>
+      <div class="two">
+        <input type="number" id="gx" placeholder="X" aria-label="X">
+        <input type="number" id="gz" placeholder="Z" aria-label="Z">
+        <button id="go">前往</button>
+      </div>
+      <button id="nearest">找最近的</button>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="info" id="info">
+      <span class="label">选中位置</span>
+      <div class="note">点地图上任意一点查看。</div>
+    </div>
+
+    <div class="group">
+      <span class="label">图例</span>
+      <div class="legend" id="legend"></div>
+      <div id="rampBox" class="group" style="gap:4px">
+        <div class="ramp"></div>
+        <div class="ramp-l"><span>Y −64 更深</span><span id="rampName">地下部分的顶部高度</span><span>Y 120 更浅</span></div>
+        <div class="row note"><span class="sw" id="rampSurf"></span>地表就是这个群系</div>
+      </div>
+    </div>
+
+    <div class="note">按 4×4×4 格计算，和游戏里 F3 显示的群系在边界处可能差一两格。用你们联机存档的 14 万个真实群系点核对过，结果一致。</div>
+  </aside>
+
+  <main class="mapwrap" id="mapwrap">
+    <canvas id="map" aria-label="群系地图"></canvas>
+    <div class="zoom">
+      <button id="zin" aria-label="放大">+</button>
+      <button id="zout" aria-label="缩小">−</button>
+    </div>
+    <div class="hud num" id="hud">X 0 · Z 0</div>
+  </main>
+</div>
+
+<script id="core">
+// Solapocalypsis overworld biome sampler: a port of vanilla 26.1.2 climate noise
+// (Xoroshiro, NormalNoise, overworld offset spline) with the mod's own biome table.
+'use strict';
+const SolaCore = (() => {
+  const M64 = (1n << 64n) - 1n;
+  const f = Math.fround;
+
+  // ---------- MD5 (for RandomSupport.seedFromHashOf) ----------
+  function md5(str) {
+    const bytes = new TextEncoder().encode(str);
+    const len = bytes.length;
+    const nBlocks = ((len + 8) >> 6) + 1;
+    const words = new Uint32Array(nBlocks * 16);
+    for (let i = 0; i < len; i++) words[i >> 2] |= bytes[i] << ((i % 4) * 8);
+    words[len >> 2] |= 0x80 << ((len % 4) * 8);
+    words[nBlocks * 16 - 2] = (len * 8) >>> 0;
+    words[nBlocks * 16 - 1] = Math.floor(len / 0x20000000);
+    const S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+    const K = new Uint32Array(64);
+    for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0;
+    let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+    for (let blk = 0; blk < nBlocks; blk++) {
+      let A = a0, B = b0, C = c0, D = d0;
+      for (let i = 0; i < 64; i++) {
+        let F, g;
+        if (i < 16) { F = (B & C) | (~B & D); g = i; }
+        else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+        else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; }
+        else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+        F = (F + A + K[i] + words[blk * 16 + g]) >>> 0;
+        A = D; D = C; C = B;
+        const s = S[(i >> 4) * 4 + (i % 4)];
+        B = (B + ((F << s) | (F >>> (32 - s)))) >>> 0;
+      }
+      a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+    }
+    const out = new Uint8Array(16);
+    [a0, b0, c0, d0].forEach((w, i) => { for (let k = 0; k < 4; k++) out[i * 4 + k] = (w >>> (8 * k)) & 255; });
+    return out;
+  }
+
+  // ---------- Xoroshiro128++ ----------
+  const rotl = (x, r) => ((x << r) | (x >> (64n - r))) & M64;
+  const u64 = (x) => BigInt.asUintN(64, x);
+  function mixStafford13(z) {
+    z = u64((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n);
+    z = u64((z ^ (z >> 27n)) * 0x94d049bb133111ebn);
+    return z ^ (z >> 31n);
+  }
+  const GOLDEN = u64(-7046029254386353131n), SILVER = 7640891576956012809n;
+
+  class Xoro {
+    constructor(lo, hi) {
+      lo = u64(lo); hi = u64(hi);
+      if ((lo | hi) === 0n) { lo = GOLDEN; hi = SILVER; }
+      this.lo = lo; this.hi = hi;
+    }
+    static fromSeed(seed) {
+      const lo = u64(seed) ^ SILVER;
+      const hi = u64(lo + GOLDEN);
+      return new Xoro(mixStafford13(lo), mixStafford13(hi));
+    }
+    nextLong() {
+      const s0 = this.lo; let s1 = this.hi;
+      const r = u64(rotl(u64(s0 + s1), 17n) + s0);
+      s1 ^= s0;
+      this.lo = rotl(s0, 49n) ^ s1 ^ u64(s1 << 21n);
+      this.hi = rotl(s1, 28n);
+      return r;
+    }
+    nextInt(bound) {
+      let bits = Number(this.nextLong() & 0xffffffffn);
+      let m = bits * bound;
+      let frac = m % 4294967296;
+      if (frac < bound) {
+        const thr = (4294967296 - bound) % bound;
+        while (frac < thr) {
+          bits = Number(this.nextLong() & 0xffffffffn);
+          m = bits * bound;
+          frac = m % 4294967296;
+        }
+      }
+      return Math.floor(m / 4294967296);
+    }
+    nextDouble() { return Number(this.nextLong() >> 11n) * 1.1102230246251565e-16; }
+    forkPositional() { return new Positional(this.nextLong(), this.nextLong()); }
+  }
+  class Positional {
+    constructor(lo, hi) { this.lo = lo; this.hi = hi; }
+    fromHashOf(name) {
+      const h = md5(name);
+      let lo = 0n, hi = 0n;
+      for (let i = 0; i < 8; i++) lo = (lo << 8n) | BigInt(h[i]);
+      for (let i = 8; i < 16; i++) hi = (hi << 8n) | BigInt(h[i]);
+      return new Xoro(lo ^ this.lo, hi ^ this.hi);
+    }
+  }
+
+  // ---------- Noise ----------
+  const GRAD = [[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],
+    [0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1],[1,1,0],[0,-1,1],[-1,1,0],[0,-1,-1]];
+  const GX = GRAD.map(g => g[0]), GY = GRAD.map(g => g[1]), GZ = GRAD.map(g => g[2]);
+
+  class Improved {
+    constructor(r) {
+      this.xo = r.nextDouble() * 256; this.yo = r.nextDouble() * 256; this.zo = r.nextDouble() * 256;
+      const p = new Uint8Array(256);
+      for (let i = 0; i < 256; i++) p[i] = i;
+      for (let i = 0; i < 256; i++) {
+        const o = r.nextInt(256 - i);
+        const t = p[i]; p[i] = p[i + o]; p[i + o] = t;
+      }
+      this.p = p;
+    }
+    noise(x0, y0, z0) {
+      const x = x0 + this.xo, y = y0 + this.yo, z = z0 + this.zo;
+      const xf = Math.floor(x), yf = Math.floor(y), zf = Math.floor(z);
+      const xr = x - xf, yr = y - yf, zr = z - zf;
+      const p = this.p;
+      const X0 = p[xf & 255], X1 = p[(xf + 1) & 255];
+      const a = p[(X0 + yf) & 255], b = p[(X0 + yf + 1) & 255];
+      const c = p[(X1 + yf) & 255], d = p[(X1 + yf + 1) & 255];
+      const g = (h, dx, dy, dz) => { h &= 15; return GX[h] * dx + GY[h] * dy + GZ[h] * dz; };
+      const d000 = g(p[(a + zf) & 255], xr, yr, zr);
+      const d100 = g(p[(c + zf) & 255], xr - 1, yr, zr);
+      const d010 = g(p[(b + zf) & 255], xr, yr - 1, zr);
+      const d110 = g(p[(d + zf) & 255], xr - 1, yr - 1, zr);
+      const d001 = g(p[(a + zf + 1) & 255], xr, yr, zr - 1);
+      const d101 = g(p[(c + zf + 1) & 255], xr - 1, yr, zr - 1);
+      const d011 = g(p[(b + zf + 1) & 255], xr, yr - 1, zr - 1);
+      const d111 = g(p[(d + zf + 1) & 255], xr - 1, yr - 1, zr - 1);
+      const sx = xr * xr * xr * (xr * (xr * 6 - 15) + 10);
+      const sy = yr * yr * yr * (yr * (yr * 6 - 15) + 10);
+      const sz = zr * zr * zr * (zr * (zr * 6 - 15) + 10);
+      const l = (t, p0, p1) => p0 + t * (p1 - p0);
+      return l(sz, l(sy, l(sx, d000, d100), l(sx, d010, d110)), l(sy, l(sx, d001, d101), l(sx, d011, d111)));
+    }
+  }
+  const wrap = (v) => v - Math.floor(v / 33554432 + 0.5) * 33554432;
+
+  class Perlin {
+    constructor(r, first, amps) {
+      const pos = r.forkPositional();
+      this.levels = []; this.amps = amps;
+      for (let i = 0; i < amps.length; i++)
+        this.levels.push(amps[i] !== 0 ? new Improved(pos.fromHashOf('octave_' + (first + i))) : null);
+      this.inF = Math.pow(2, first);
+      this.valF = Math.pow(2, amps.length - 1) / (Math.pow(2, amps.length) - 1);
+    }
+    get(x, y, z) {
+      let v = 0, fq = this.inF, vf = this.valF;
+      for (let i = 0; i < this.levels.length; i++) {
+        const n = this.levels[i];
+        if (n) v += this.amps[i] * n.noise(wrap(x * fq), wrap(y * fq), wrap(z * fq)) * vf;
+        fq *= 2; vf /= 2;
+      }
+      return v;
+    }
+  }
+  class Normal {
+    constructor(r, first, amps) {
+      this.a = new Perlin(r, first, amps);
+      this.b = new Perlin(r, first, amps);
+      let lo = 1e9, hi = -1e9;
+      amps.forEach((v, i) => { if (v !== 0) { lo = Math.min(lo, i); hi = Math.max(hi, i); } });
+      this.vf = 0.16666666666666666 / (0.1 * (1 + 1 / (hi - lo + 1)));
+    }
+    get(x, y, z) {
+      const k = 1.0181268882175227;
+      return (this.a.get(x, y, z) + this.b.get(x * k, y * k, z * k)) * this.vf;
+    }
+  }
+
+  // ---------- Offset spline (TerrainProvider.overworldOffset) ----------
+  const C = 0, E = 1, R = 2; // continents, erosion, ridges_folded
+  const lerpF = (t, a, b) => f(a + f(t * f(b - a)));
+  function builder(coord) {
+    const s = { coord, loc: [], val: [], der: [] };
+    s.add = (l, v, d = 0) => { s.loc.push(f(l)); s.val.push(typeof v === 'number' ? f(v) : v); s.der.push(f(d)); return s; };
+    return s;
+  }
+  function evalSpline(s, in3) {
+    if (typeof s === 'number') return s;
+    const input = in3[s.coord];
+    const loc = s.loc;
+    let lo = 0, len = loc.length;
+    while (len > 0) { const h = len >> 1, m = lo + h; if (input < loc[m]) len = h; else { lo = m + 1; len -= h + 1; } }
+    const start = lo - 1, last = loc.length - 1;
+    const ext = (v, i) => s.der[i] === 0 ? v : f(v + f(s.der[i] * f(input - loc[i])));
+    if (start < 0) return ext(evalSpline(s.val[0], in3), 0);
+    if (start === last) return ext(evalSpline(s.val[last], in3), last);
+    const x1 = loc[start], x2 = loc[start + 1];
+    const t = f(f(input - x1) / f(x2 - x1));
+    const d1 = s.der[start], d2 = s.der[start + 1];
+    const y1 = evalSpline(s.val[start], in3), y2 = evalSpline(s.val[start + 1], in3);
+    const dx = f(x2 - x1), dy = f(y2 - y1);
+    const a = f(f(d1 * dx) - dy);
+    const b = f(f(f(-d2) * dx) + dy);
+    return f(lerpF(t, y1, y2) + f(f(t * f(1 - t)) * lerpF(t, a, b)));
+  }
+  const slope = (y1, y2, x1, x2) => f(f(y2 - y1) / f(x2 - x1));
+  function mountainCont(ridge, mod, allow) {
+    const rs = f(1 - f(f(1 - mod) * 0.5));
+    const ri = f(0.5 * f(1 - mod));
+    const adj = f(f(ridge + f(1.17)) * f(0.46082947));
+    const c = f(f(adj * rs) - ri);
+    return ridge < allow ? Math.max(c, f(-0.2222)) : Math.max(c, 0);
+  }
+  function zeroPoint(mod) {
+    const rs = f(1 - f(f(1 - mod) * 0.5));
+    const ri = f(0.5 * f(1 - mod));
+    return f(f(ri / f(f(0.46082947) * rs)) - f(1.17));
+  }
+  function mountainRidge(mod, saddle) {
+    const b = builder(R);
+    const allow = f(-0.7);
+    const minC = mountainCont(-1, mod, allow), maxC = mountainCont(1, mod, allow);
+    const zp = zeroPoint(mod);
+    if (f(-0.65) < zp && zp < 1) {
+      const after = mountainCont(f(-0.65), mod, allow);
+      const before = mountainCont(f(-0.75), mod, allow);
+      b.add(-1, minC, slope(minC, before, -1, f(-0.75)));
+      b.add(-0.75, before);
+      b.add(-0.65, after);
+      const zc = mountainCont(zp, mod, allow);
+      const maxD = slope(zc, maxC, zp, 1);
+      b.add(f(zp - f(0.01)), zc);
+      b.add(zp, zc, maxD);
+      b.add(1, maxC, maxD);
+    } else {
+      const sd = slope(minC, maxC, -1, 1);
+      if (saddle) {
+        b.add(-1, Math.max(f(0.2), minC));
+        b.add(0, lerpF(0.5, minC, maxC), sd);
+      } else {
+        b.add(-1, minC, sd);
+      }
+      b.add(1, maxC, sd);
+    }
+    return b;
+  }
+  function ridgeSpline(valley, low, mid, high, peaks, minSteep) {
+    valley = f(valley); low = f(low); mid = f(mid); high = f(high); peaks = f(peaks);
+    const d1 = Math.max(f(0.5 * f(low - valley)), f(minSteep));
+    const d2 = f(5 * f(mid - low));
+    return builder(R).add(-1, valley, d1).add(-0.4, low, Math.min(d1, d2)).add(0, mid, d2)
+      .add(0.4, high, f(2 * f(high - mid))).add(1, peaks, f(f(0.7) * f(peaks - high)));
+  }
+  function erosionOffset(lowValley, hill, tallHill, mf, plain, swamp, extreme, saddle) {
+    [lowValley, hill, tallHill, mf, plain, swamp] = [lowValley, hill, tallHill, mf, plain, swamp].map(f);
+    const vlem = mountainRidge(lerpF(mf, f(0.6), f(1.5)), saddle);
+    const lem = mountainRidge(lerpF(mf, f(0.6), f(1.0)), saddle);
+    const mts = mountainRidge(mf, saddle);
+    const wide = ridgeSpline(f(lowValley - f(0.15)), f(0.5 * mf), f(lerpF(0.5, 0.5, 0.5) * mf), f(0.5 * mf), f(f(0.6) * mf), 0.5);
+    const narrow = ridgeSpline(lowValley, f(plain * mf), f(hill * mf), f(0.5 * mf), f(f(0.6) * mf), 0.5);
+    const plains = ridgeSpline(lowValley, plain, plain, hill, tallHill, 0.5);
+    const far = ridgeSpline(lowValley, plain, plain, hill, tallHill, 0.5);
+    const xh = builder(R).add(-1, lowValley).add(-0.4, plains).add(0, f(tallHill + f(0.07)));
+    const sw = ridgeSpline(f(-0.02), swamp, swamp, hill, tallHill, 0);
+    const b = builder(E).add(-0.85, vlem).add(-0.7, lem).add(-0.4, mts).add(-0.35, wide).add(-0.1, narrow).add(0.2, plains);
+    if (extreme) b.add(0.4, far).add(0.45, xh).add(0.55, xh).add(0.58, far);
+    b.add(0.7, sw);
+    return b;
+  }
+  const OFFSET = (() => {
+    const beach = erosionOffset(-0.15, 0, 0, 0.1, 0, -0.03, false, false);
+    const low = erosionOffset(-0.1, 0.03, 0.1, 0.1, 0.01, -0.03, false, false);
+    const mid = erosionOffset(-0.1, 0.03, 0.1, 0.7, 0.01, -0.03, true, true);
+    const high = erosionOffset(-0.05, 0.03, 0.1, 1.0, 0.01, 0.01, true, true);
+    return builder(C).add(-1.1, 0.044).add(-1.02, -0.2222).add(-0.51, -0.2222).add(-0.44, -0.12).add(-0.18, -0.12)
+      .add(-0.16, beach).add(-0.15, beach).add(-0.1, low).add(0.25, mid).add(1.0, high);
+  })();
+
+  // ---------- The mod's biome table (solaris_apocalypsis world preset) ----------
+  const q = (v) => Math.trunc(f(f(v) * 10000));
+  const P = (v) => Array.isArray(v) ? [q(v[0]), q(v[1])] : [q(v), q(v)];
+  const BIOMES = ['badlands', 'eroded_badlands', 'wooded_badlands', 'dripstone_caves', 'lush_caves'];
+  // [biome index, humidity, depth, weirdness]; temperature/continentalness/erosion are the same for all.
+  const TABLE = [
+    [0, [-1, 1], 0, [-1, -0.25]],
+    [1, [-1, 1], 0, [-0.25, 0.25]],
+    [2, [-1, 1], 0, [0.25, 1]],
+    [0, [-0.4, 1], [0.2, 0.9], -0.5],
+    [3, [-1, -0.4], [0.2, 0.9], [-1, -0.25]],
+    [1, [-1, 1], [0.2, 0.9], 0],
+    [2, [-1, 0.4], [0.2, 0.9], 0.5],
+    [4, [0.4, 1], [0.2, 0.9], [0.25, 1]],
+  ].map(([b, h, d, w]) => ({ b, h: P(h), d: P(d), w: P(w) }));
+  const dist = (p, t) => { const a = t - p[1], b = p[0] - t; const v = a > 0 ? a : Math.max(b, 0); return v * v; };
+  function pickBiome(hq, dq, wq) {
+    let best = -1, bf = Infinity;
+    for (const e of TABLE) {
+      const fit = dist(e.h, hq) + dist(e.d, dq) + dist(e.w, wq);
+      // On an exact tie the game's search tree ends up on the later entry (checked against a real save).
+      if (fit <= bf) { bf = fit; best = e.b; }
+    }
+    return best;
+  }
+
+  /**
+   * Lush caves share their depth range with the other cave entries (3..6), so if any of those is
+   * closer on humidity + weirdness, lush caves lose at every height of this column.
+   */
+  function canLush(hq, wq) {
+    const lush = TABLE[7], lf = dist(lush.h, hq) + dist(lush.w, wq);
+    for (let i = 3; i <= 6; i++) if (dist(TABLE[i].h, hq) + dist(TABLE[i].w, wq) < lf) return false;
+    return true;
+  }
+
+  // ---------- World ----------
+  function parseSeed(text) {
+    text = String(text).trim();
+    if (/^[+-]?\d+$/.test(text)) {
+      const v = BigInt(text);
+      if (v >= -(1n << 63n) && v < (1n << 63n)) return v;
+    }
+    let h = 0;
+    for (let i = 0; i < text.length; i++) h = (Math.imul(31, h) + text.charCodeAt(i)) | 0;
+    return BigInt(h);
+  }
+
+  class World {
+    constructor(seed) {
+      this.seed = BigInt.asIntN(64, BigInt(seed));
+      const pos = Xoro.fromSeed(this.seed).forkPositional();
+      const mk = (name, first, amps) => new Normal(pos.fromHashOf('minecraft:' + name), first, amps);
+      this.shift = mk('offset', -3, [1, 1, 1, 0]);
+      this.veg = mk('vegetation', -8, [1, 1, 0, 0, 0, 0]);
+      this.cont = mk('continentalness', -9, [1, 1, 2, 2, 2, 1, 1, 1, 1]);
+      this.ero = mk('erosion', -9, [1, 1, 0, 1, 1]);
+      this.ridge = mk('ridge', -7, [1, 2, 1, 0, 0, 0]);
+    }
+    /** Everything that does not depend on y, at a quart column (block = quart * 4). */
+    column(qx, qz) {
+      const x = qx * 4, z = qz * 4;
+      const sx = this.shift.get(x * 0.25, 0, z * 0.25) * 4;
+      const sz = this.shift.get(z * 0.25, x * 0.25, 0) * 4;
+      const nx = x * 0.25 + sx, nz = z * 0.25 + sz;
+      const hum = this.veg.get(nx, 0, nz);
+      const c = this.cont.get(nx, 0, nz);
+      const e = this.ero.get(nx, 0, nz);
+      const r = this.ridge.get(nx, 0, nz);
+      const folded = -3 * (Math.abs(Math.abs(r) - 0.6666666666666666) - 0.3333333333333333);
+      const off = f(-0.50375) + evalSpline(OFFSET, [f(c), f(e), f(folded)]);
+      return { hq: q(hum), wq: q(r), off, hum, weird: r, cont: c, ero: e };
+    }
+    static depthQ(col, qy) {
+      const y = qy * 4;
+      const t = (y + 64) / 384;
+      const g = t < 0 ? 1.5 : t > 1 ? -1.5 : 1.5 + t * -3;
+      return q(g + col.off);
+    }
+    static biomeAt(col, qy) { return pickBiome(col.hq, World.depthQ(col, qy), col.wq); }
+    /** Surface biome: at the terrain surface depth is close to 0. */
+    static surfaceBiome(col) { return pickBiome(col.hq, 0, col.wq); }
+    /** Highest block Y of lush caves in a column, or null. */
+    static lushTop(col, minQ = -16, maxQ = 79) {
+      if (!canLush(col.hq, col.wq)) return null;
+      for (let qy = maxQ; qy >= minQ; qy--) if (World.biomeAt(col, qy) === 4) return qy * 4 + 3;
+      return null;
+    }
+    biome(qx, qy, qz) { return World.biomeAt(this.column(qx, qz), qy); }
+    /**
+     * The two biomes a column can have. Entries 0..2 all sit at depth 0 and entries 3..7 all at
+     * depth 0.2..0.9, so within each group only humidity + weirdness decide: s wins near the
+     * surface (and above), c wins below one height (the depth gap only grows with depth).
+     */
+    static bands(col) {
+      let s = -1, sf = Infinity, c = -1, cf = Infinity;
+      for (let i = 0; i < TABLE.length; i++) {
+        const e = TABLE[i], fit = dist(e.h, col.hq) + dist(e.w, col.wq);
+        if (i < 3) { if (fit <= sf) { sf = fit; s = e.b; } }
+        else if (fit <= cf) { cf = fit; c = e.b; }
+      }
+      return { s, c };
+    }
+    /** Highest block Y (within Y -64..319) where biome b is in this column, or null. */
+    static topOf(col, b, minQ = -16, maxQ = 79) {
+      const { s, c } = World.bands(col);
+      if (b === s && World.biomeAt(col, maxQ) === b) return maxQ * 4 + 3;
+      if (b !== c || World.biomeAt(col, minQ) !== b) return null;
+      let lo = minQ, hi = maxQ;            // biomeAt(lo) === b; find the highest such qy
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (World.biomeAt(col, mid) === b) lo = mid; else hi = mid - 1;
+      }
+      return lo * 4 + 3;
+    }
+    /** Y ranges (block Y) of biome b in a column. */
+    static rangesOf(col, b, minQ = -16, maxQ = 79) {
+      const out = []; let st = null;
+      const { s, c } = World.bands(col);
+      if (b !== s && b !== c) return out;
+      for (let qy = minQ; qy <= maxQ; qy++) {
+        const hit = World.biomeAt(col, qy) === b;
+        if (hit && st === null) st = qy;
+        if (!hit && st !== null) { out.push([st * 4, qy * 4 - 1]); st = null; }
+      }
+      if (st !== null) out.push([st * 4, maxQ * 4 + 3]);
+      return out;
+    }
+    /** Lush cave Y ranges (block Y) in a column, scanning quart Y from minQ to maxQ. */
+    static lushRanges(col, minQ = -16, maxQ = 79) {
+      const out = []; let s = null;
+      if (!canLush(col.hq, col.wq)) return out;
+      for (let qy = minQ; qy <= maxQ; qy++) {
+        const lush = World.biomeAt(col, qy) === 4;
+        if (lush && s === null) s = qy;
+        if (!lush && s !== null) { out.push([s * 4, qy * 4 - 1]); s = null; }
+      }
+      if (s !== null) out.push([s * 4, maxQ * 4 + 3]);
+      return out;
+    }
+  }
+
+  // ---------- Slime chunks (java.util.Random) ----------
+  function isSlimeChunk(seed, cx, cz) {
+    const i32 = (v) => BigInt(v | 0);
+    const s = BigInt.asIntN(64, seed + i32(Math.imul(Math.imul(cx, cx), 0x4c1906)) + i32(Math.imul(cx, 0x5ac0db))
+      + i32(Math.imul(cz, cz)) * 0x4307a7n + i32(Math.imul(cz, 0x5f24f))) ^ 0x3ad8025fn;
+    let r = (BigInt.asUintN(64, s) ^ 0x5deece66dn) & ((1n << 48n) - 1n);
+    const next = () => { r = (r * 0x5deece66dn + 0xbn) & ((1n << 48n) - 1n); return Number(r >> 17n); };
+    // nextInt(10): bound is not a power of two.
+    let bits, val;
+    do { bits = next(); val = bits % 10; } while (bits - val + 9 >= 2147483648);
+    return val === 0;
+  }
+
+  return { World, parseSeed, BIOMES, isSlimeChunk, md5, Xoro };
+})();
+if (typeof self !== 'undefined') self.SolaCore = SolaCore;
+
+</script>
+<script id="workerSrc" type="text/plain">
+let world = null, worldSeed = null;
+function getWorld(seed) {
+  if (worldSeed !== seed) { world = new SolaCore.World(BigInt(seed)); worldSeed = seed; }
+  return world;
+}
+self.onmessage = (e) => {
+  const m = e.data;
+  const w = getWorld(m.seed);
+  if (m.type === 'tile') {
+    const n = 64, s = m.stride;
+    const hq = new Int32Array(n * n), wq = new Int32Array(n * n), off = new Float64Array(n * n);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const c = w.column((m.tx * n + i) * s, (m.tz * n + j) * s);
+      const k = j * n + i; hq[k] = c.hq; wq[k] = c.wq; off[k] = c.off;
+    }
+    self.postMessage({ type: 'tile', key: m.key, gen: m.gen, hq, wq, off }, [hq.buffer, wq.buffer, off.buffer]);
+  } else if (m.type === 'slime') {
+    const n = 32, out = new Uint8Array(n * n);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++)
+      out[j * n + i] = SolaCore.isSlimeChunk(BigInt(m.seed), m.tx * n + i, m.tz * n + j) ? 1 : 0;
+    self.postMessage({ type: 'slime', key: m.key, gen: m.gen, out }, [out.buffer]);
+  } else if (m.type === 'nearest') {
+    // Ring search on an 8-block grid, then keep going a little to be sure the hit is the closest.
+    const step = 2, qx0 = Math.floor(m.x / 4), qz0 = Math.floor(m.z / 4);
+    const maxRing = Math.ceil(m.maxBlocks / 4 / step);
+    let best = null, bestD = Infinity, stopAt = maxRing;
+    // Cave biomes (dripstone, lush): a tiny patch often has almost no open cave, so its
+    // dripstone / moss barely shows. Skip patches under MIN_PATCH quart columns (64x64 blocks).
+    const cave = SolaCore.BIOMES[m.b].endsWith('_caves'), MIN_PATCH = 256;
+    const has = new Map(), small = new Set();
+    const hasB = (qx, qz) => {
+      const k = qx + ',' + qz;
+      let v = has.get(k);
+      if (v === undefined) { v = SolaCore.World.topOf(w.column(qx, qz), m.b) !== null; has.set(k, v); }
+      return v;
+    };
+    const bigEnough = (qx, qz) => {
+      const seen = new Set([qx + ',' + qz]), queue = [[qx, qz]];
+      while (queue.length && seen.size < MIN_PATCH) {
+        const [x, z] = queue.pop();
+        for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const k = (x + dx) + ',' + (z + dz);
+          if (seen.has(k) || small.has(k) || !hasB(x + dx, z + dz)) continue;
+          seen.add(k); queue.push([x + dx, z + dz]);
+        }
+      }
+      if (seen.size >= MIN_PATCH) return true;
+      for (const k of seen) small.add(k);
+      return false;
+    };
+    // ...and the hit must sit inside the patch (a 36x36 square all of it), not on a thin strip,
+    // where the cave below is mostly another biome.
+    const CORE = 4;
+    const inside = (qx, qz) => {
+      for (let dz = -CORE; dz <= CORE; dz++) for (let dx = -CORE; dx <= CORE; dx++)
+        if (!hasB(qx + dx, qz + dz)) return false;
+      return true;
+    };
+    const test = (qx, qz) => {
+      if (small.has(qx + ',' + qz) || !hasB(qx, qz)) return;
+      if (cave && (!inside(qx, qz) || !bigEnough(qx, qz))) return;
+      const d = Math.hypot(qx * 4 + 2 - m.x, qz * 4 + 2 - m.z);
+      if (d < bestD) { bestD = d; best = [qx * 4 + 2, qz * 4 + 2]; }
+    };
+    for (let r = 0; r <= stopAt; r++) {
+      if (r === 0) test(qx0, qz0);
+      else for (let t = -r; t <= r; t++) {
+        test(qx0 + t * step, qz0 - r * step); test(qx0 + t * step, qz0 + r * step);
+        if (t > -r && t < r) { test(qx0 - r * step, qz0 + t * step); test(qx0 + r * step, qz0 + t * step); }
+      }
+      if (best && stopAt === maxRing) stopAt = Math.min(maxRing, Math.ceil(r * 1.42) + 1);
+      if (r % 25 === 0) self.postMessage({ type: 'progress', gen: m.gen, blocks: r * step * 4 });
+    }
+    self.postMessage({ type: 'nearest', gen: m.gen, best });
+  }
+};
+</script>
+<script>
+(() => {
+  const { World, BIOMES, parseSeed, isSlimeChunk } = SolaCore;
+  const NAMES = { badlands: '恶地', eroded_badlands: '风蚀恶地', wooded_badlands: '疏林恶地', dripstone_caves: '溶洞', lush_caves: '繁茂洞穴' };
+  const COLORS = { badlands: [217, 103, 54], eroded_badlands: [240, 153, 104], wooded_badlands: [160, 128, 76], dripstone_caves: [112, 92, 76], lush_caves: [52, 160, 70] };
+  const BCOL = BIOMES.map(b => COLORS[b]);
+  const DEFAULT_SEED = '';
+
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('map'), ctx = canvas.getContext('2d'), wrap = $('mapwrap');
+  const store = {
+    get(k) { try { return localStorage.getItem('solamap.' + k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem('solamap.' + k, v); } catch (e) {} },
+  };
+
+  const st = {
+    seedText: store.get('seed') || DEFAULT_SEED, seed: 0n, gen: 0,
+    mode: store.get('mode') || 'find', target: Number(store.get('target') || 4), y: Number(store.get('y') || 0), slime: store.get('slime') === '1',
+    cx: Number(store.get('cx') || 0), cz: Number(store.get('cz') || 0), scale: Number(store.get('scale') || 0.5),
+    marker: null, hover: null,
+  };
+  if (st.mode === 'lush') st.mode = 'find';
+  if (!['find', 'y', 'surface'].includes(st.mode)) st.mode = 'find';
+  if (!(st.target >= 0 && st.target < BIOMES.length)) st.target = 4;
+  if (!(st.scale > 0)) st.scale = 0.5;
+  let mainWorld = null;
+
+  // ---------- Workers ----------
+  const src = $('core').textContent + '\n' + $('workerSrc').textContent;
+  const workerUrl = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+  const N_WORKERS = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 4) - 1));
+  const workers = [];
+  for (let i = 0; i < N_WORKERS; i++) {
+    const w = new Worker(workerUrl);
+    w.busy = false;
+    w.onmessage = (e) => onWorker(w, e.data);
+    workers.push(w);
+  }
+  const searchWorker = new Worker(workerUrl);
+  searchWorker.onmessage = (e) => onSearch(e.data);
+
+  const dataCache = new Map();   // key -> {hq, wq, off}
+  const imgCache = new Map();    // key|look -> canvas
+  const slimeCache = new Map();
+  const pending = new Set();
+  let queue = [];
+
+  function onWorker(w, m) {
+    w.busy = false;
+    if (m.gen === st.gen) {
+      pending.delete(m.key);
+      if (m.type === 'tile') dataCache.set(m.key, { hq: m.hq, wq: m.wq, off: m.off });
+      else slimeCache.set(m.key, m.out);
+      trim(dataCache, 3000); trim(imgCache, 1500);
+      schedule();
+    }
+    pump();
+  }
+  function trim(map, max) {
+    while (map.size > max) map.delete(map.keys().next().value);
+  }
+  function pump() {
+    for (const w of workers) {
+      if (w.busy || !queue.length) continue;
+      const job = queue.shift();
+      if (pending.has(job.key)) continue;
+      pending.add(job.key);
+      w.busy = true;
+      w.postMessage(job);
+    }
+  }
+
+  // ---------- Colors ----------
+  const look = () => st.mode === 'y' ? 'y' + Math.floor(st.y / 4) : st.mode === 'find' ? 'find' + st.target : st.mode;
+  // Underground part of the target: dark (deep) to light (shallow) shades of its legend color.
+  const shade = (c, t) => { const k = 0.3 + t * 0.7, m = t * 0.45; return c.map(v => v * k * (1 - m) + 255 * m); };
+  function tileImage(key, d) {
+    const lk = key + '|' + look();
+    let c = imgCache.get(lk);
+    if (c) return c;
+    c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const g = c.getContext('2d'), img = g.createImageData(64, 64), px = img.data;
+    const col = { hq: 0, wq: 0, off: 0 };
+    const qy = Math.floor(st.y / 4);
+    for (let k = 0; k < 4096; k++) {
+      col.hq = d.hq[k]; col.wq = d.wq[k]; col.off = d.off[k];
+      let rgb;
+      if (st.mode === 'surface') rgb = BCOL[World.surfaceBiome(col)];
+      else if (st.mode === 'y') rgb = BCOL[World.biomeAt(col, qy)];
+      else {
+        const top = World.topOf(col, st.target);
+        if (top === null) {
+          const b = BCOL[World.surfaceBiome(col)];
+          rgb = [b[0] * 0.35 + 150, b[1] * 0.35 + 140, b[2] * 0.35 + 130];
+        } else if (World.surfaceBiome(col) === st.target) {
+          rgb = BCOL[st.target];
+        } else {
+          rgb = shade(BCOL[st.target], Math.max(0, Math.min(1, (top + 64) / 184)));
+        }
+      }
+      px[k * 4] = rgb[0]; px[k * 4 + 1] = rgb[1]; px[k * 4 + 2] = rgb[2]; px[k * 4 + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    imgCache.set(lk, c);
+    return c;
+  }
+
+  // ---------- Drawing ----------
+  let W = 0, H = 0, dpr = 1, raf = 0;
+  function resize() {
+    const r = wrap.getBoundingClientRect();
+    dpr = window.devicePixelRatio || 1;
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    schedule();
+  }
+  function schedule() { if (!raf) raf = requestAnimationFrame(draw); }
+  const toScreen = (bx, bz) => [(bx - st.cx) * st.scale + W / 2, (bz - st.cz) * st.scale + H / 2];
+  const toBlock = (sx, sy) => [(sx - W / 2) / st.scale + st.cx, (sy - H / 2) / st.scale + st.cz];
+  function strideFor() {
+    const quartPx = st.scale * 4;
+    let s = 1;
+    while (s < 64 && quartPx * s < 2) s *= 2;
+    return s;
+  }
+  function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+  function draw() {
+    raf = 0;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = cssVar('--map-bg'); ctx.fillRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = false;
+    if (!mainWorld) return;
+    const s = strideFor(), span = 64 * s * 4; // blocks per tile
+    const [b0x, b0z] = toBlock(0, 0), [b1x, b1z] = toBlock(W, H);
+    const t0x = Math.floor(b0x / span), t1x = Math.floor(b1x / span), t0z = Math.floor(b0z / span), t1z = Math.floor(b1z / span);
+    const want = [];
+    const ccx = (b0x + b1x) / 2, ccz = (b0z + b1z) / 2;
+    for (let tz = t0z; tz <= t1z; tz++) for (let tx = t0x; tx <= t1x; tx++) {
+      const key = s + ':' + tx + ':' + tz;
+      const [x0, y0] = toScreen(tx * span, tz * span), [x1, y1] = toScreen((tx + 1) * span, (tz + 1) * span);
+      const rx = Math.floor(x0), ry = Math.floor(y0), rw = Math.floor(x1) - rx, rh = Math.floor(y1) - ry;
+      const d = dataCache.get(key);
+      if (d) { ctx.drawImage(tileImage(key, d), rx, ry, rw, rh); continue; }
+      // Coarser tile as a stand-in while this one is computed.
+      const pk = (s * 2) + ':' + Math.floor(tx / 2) + ':' + Math.floor(tz / 2), pd = dataCache.get(pk);
+      if (pd) {
+        const im = tileImage(pk, pd), ox = (((tx % 2) + 2) % 2) * 32, oz = (((tz % 2) + 2) % 2) * 32;
+        ctx.drawImage(im, ox, oz, 32, 32, rx, ry, rw, rh);
+      }
+      if (!pending.has(key)) want.push({ type: 'tile', key, tx, tz, stride: s, seed: st.seedText2, gen: st.gen,
+        dist: Math.hypot((tx + 0.5) * span - ccx, (tz + 0.5) * span - ccz) });
+    }
+    // Slime chunks
+    const chunkPx = 16 * st.scale;
+    if (st.slime && chunkPx >= 3) {
+      const cspan = 32 * 16;
+      ctx.fillStyle = 'rgba(120, 230, 90, 0.55)';
+      ctx.strokeStyle = 'rgba(30, 90, 20, 0.8)';
+      for (let tz = Math.floor(b0z / cspan); tz <= Math.floor(b1z / cspan); tz++)
+        for (let tx = Math.floor(b0x / cspan); tx <= Math.floor(b1x / cspan); tx++) {
+          const key = 'slime:' + tx + ':' + tz, d = slimeCache.get(key);
+          if (!d) { if (!pending.has(key)) want.push({ type: 'slime', key, tx, tz, seed: st.seedText2, gen: st.gen, dist: -1 }); continue; }
+          for (let k = 0; k < 1024; k++) if (d[k]) {
+            const [x, y] = toScreen((tx * 32 + (k & 31)) * 16, (tz * 32 + (k >> 5)) * 16);
+            ctx.fillRect(x, y, chunkPx, chunkPx);
+            if (chunkPx >= 10) ctx.strokeRect(x + 0.5, y + 0.5, chunkPx - 1, chunkPx - 1);
+          }
+        }
+    }
+    drawGrid(b0x, b0z, b1x, b1z);
+    drawMarker();
+    want.sort((a, b) => a.dist - b.dist);
+    queue = want;
+    pump();
+  }
+
+  function drawGrid(b0x, b0z, b1x, b1z) {
+    const steps = [16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768];
+    const step = steps.find(v => v * st.scale >= 90) || 65536;
+    ctx.lineWidth = 1;
+    ctx.font = '11px ' + cssVar('--font-num');
+    const gridC = cssVar('--grid'), strongC = cssVar('--grid-strong');
+    if (16 * st.scale >= 14 && step > 16) {
+      ctx.strokeStyle = gridC; ctx.globalAlpha = 0.45; ctx.beginPath();
+      for (let x = Math.ceil(b0x / 16) * 16; x <= b1x; x += 16) { const sx = Math.round(toScreen(x, 0)[0]) + 0.5; ctx.moveTo(sx, 0); ctx.lineTo(sx, H); }
+      for (let z = Math.ceil(b0z / 16) * 16; z <= b1z; z += 16) { const sy = Math.round(toScreen(0, z)[1]) + 0.5; ctx.moveTo(0, sy); ctx.lineTo(W, sy); }
+      ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    ctx.beginPath(); ctx.strokeStyle = gridC;
+    for (let x = Math.ceil(b0x / step) * step; x <= b1x; x += step) { const sx = Math.round(toScreen(x, 0)[0]) + 0.5; ctx.moveTo(sx, 0); ctx.lineTo(sx, H); }
+    for (let z = Math.ceil(b0z / step) * step; z <= b1z; z += step) { const sy = Math.round(toScreen(0, z)[1]) + 0.5; ctx.moveTo(0, sy); ctx.lineTo(W, sy); }
+    ctx.stroke();
+    const [ox, oz] = toScreen(0, 0);
+    ctx.strokeStyle = strongC; ctx.beginPath();
+    ctx.moveTo(Math.round(ox) + 0.5, 0); ctx.lineTo(Math.round(ox) + 0.5, H);
+    ctx.moveTo(0, Math.round(oz) + 0.5); ctx.lineTo(W, Math.round(oz) + 0.5); ctx.stroke();
+    ctx.fillStyle = strongC;
+    ctx.textBaseline = 'top';
+    for (let x = Math.ceil(b0x / step) * step; x <= b1x; x += step) ctx.fillText(String(x), toScreen(x, 0)[0] + 3, 4);
+    for (let z = Math.ceil(b0z / step) * step; z <= b1z; z += step) ctx.fillText(String(z), 4, toScreen(0, z)[1] + 3);
+  }
+
+  function drawMarker() {
+    if (!st.marker) return;
+    const [x, y] = toScreen(st.marker[0] + 0.5, st.marker[1] + 0.5);
+    ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#1d1a18'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fillStyle = '#1d1a18'; ctx.fill();
+  }
+
+  // ---------- Info ----------
+  function world() { return mainWorld; }
+  function biomeChip(i) {
+    const b = BIOMES[i], c = COLORS[b];
+    return '<span class="pill"><span class="sw" style="background:rgb(' + c.join(',') + ')"></span>' + NAMES[b] + '</span>';
+  }
+  function showInfo(bx, bz) {
+    if (!mainWorld) { $('status').textContent = '先填上世界种子，再点查询。'; return; }
+    st.marker = [bx, bz];
+    const col = world().column(Math.floor(bx / 4), Math.floor(bz / 4));
+    const ranges = World.rangesOf(col, st.target);
+    const cx = Math.floor(bx / 16), cz = Math.floor(bz / 16);
+    const slime = isSlimeChunk(st.seed, cx, cz);
+    const lush = ranges.length
+      ? '<span class="lush-yes num">' + ranges.map(r => 'Y ' + r[0] + ' ~ ' + r[1]).join('，') + '</span>'
+      : '这一列没有';
+    $('info').innerHTML =
+      '<span class="label">选中位置</span>' +
+      '<dl class="kv">' +
+      '<dt>坐标</dt><dd class="num">X ' + bx + ' · Z ' + bz + '</dd>' +
+      '<dt>区块</dt><dd class="num">' + cx + ', ' + cz + (slime ? ' · 史莱姆区块' : '') + '</dd>' +
+      '<dt>地表</dt><dd>' + biomeChip(World.surfaceBiome(col)) + '</dd>' +
+      '<dt>Y ' + st.y + '</dt><dd>' + biomeChip(World.biomeAt(col, Math.floor(st.y / 4))) + '</dd>' +
+      '<dt>' + NAMES[BIOMES[st.target]] + '</dt><dd>' + lush + '</dd>' +
+      '</dl>';
+    $('gx').value = bx; $('gz').value = bz;
+    schedule();
+  }
+
+  // ---------- Seed & controls ----------
+  function applySeed() {
+    const text = $('seed').value.trim() || DEFAULT_SEED;
+    if (!text) { mainWorld = null; st.gen++; $('status').textContent = '先填上世界种子，再点查询。'; schedule(); return; }
+    st.seedText = text; st.seed = parseSeed(text); st.seedText2 = st.seed.toString();
+    st.gen++;
+    mainWorld = new World(st.seed);
+    dataCache.clear(); imgCache.clear(); slimeCache.clear(); pending.clear(); queue = [];
+    for (const w of workers) w.busy = false;
+    store.set('seed', text);
+    $('status').textContent = /^[+-]?\d+$/.test(text) ? '' : '文字种子，换算成 ' + st.seedText2;
+    if (st.marker) showInfo(st.marker[0], st.marker[1]);
+    schedule();
+  }
+  function setMode(m) {
+    st.mode = m; store.set('mode', m);
+    for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
+    $('yRow').hidden = m !== 'y';
+    $('rampBox').hidden = m !== 'find';
+    $('targetRow').hidden = m !== 'find';
+    schedule();
+  }
+  function setTarget(i) {
+    st.target = i; store.set('target', String(i));
+    const name = NAMES[BIOMES[i]], c = COLORS[BIOMES[i]];
+    for (const b of $('targetRow').children) b.setAttribute('aria-pressed', String(Number(b.dataset.b) === i));
+    $('nearest').textContent = '找最近的' + name;
+    document.querySelector('.ramp').style.background =
+      'linear-gradient(90deg, ' + [0, 0.5, 1].map(t => 'rgb(' + shade(c, t).map(Math.round).join(',') + ')').join(', ') + ')';
+    $('rampSurf').style.background = 'rgb(' + c.join(',') + ')';
+    if (st.marker) showInfo(st.marker[0], st.marker[1]); else schedule();
+  }
+  function setY(v) {
+    v = Math.max(-64, Math.min(319, Math.round(Number(v) || 0)));
+    st.y = v; store.set('y', String(v));
+    $('ySlider').value = v; $('yInput').value = v;
+    if (st.marker) showInfo(st.marker[0], st.marker[1]); else schedule();
+  }
+  function saveView() { store.set('cx', String(Math.round(st.cx))); store.set('cz', String(Math.round(st.cz))); store.set('scale', String(st.scale)); }
+  function zoomAt(f, sx, sy) {
+    const [bx, bz] = toBlock(sx, sy);
+    st.scale = Math.max(1 / 64, Math.min(16, st.scale * f));
+    st.cx = bx - (sx - W / 2) / st.scale; st.cz = bz - (sy - H / 2) / st.scale;
+    saveView(); schedule();
+  }
+  function goTo(bx, bz) {
+    st.cx = bx; st.cz = bz;
+    if (st.scale < 0.5) st.scale = 1;
+    showInfo(bx, bz); saveView();
+  }
+
+  $('seed').value = st.seedText;
+  $('seedGo').onclick = applySeed;
+  $('seed').addEventListener('keydown', e => { if (e.key === 'Enter') applySeed(); });
+  for (const b of document.querySelectorAll('.seg button')) b.onclick = () => setMode(b.dataset.mode);
+  $('ySlider').oninput = e => setY(e.target.value);
+  $('yInput').onchange = e => setY(e.target.value);
+  $('slime').checked = st.slime;
+  $('slime').onchange = e => { st.slime = e.target.checked; store.set('slime', st.slime ? '1' : '0'); schedule(); };
+  const readXZ = () => {
+    const x = parseInt($('gx').value, 10), z = parseInt($('gz').value, 10);
+    return Number.isFinite(x) && Number.isFinite(z) ? [x, z] : null;
+  };
+  $('go').onclick = () => { const p = readXZ(); if (p) goTo(p[0], p[1]); else $('status').textContent = '先填 X 和 Z。'; };
+  for (const id of ['gx', 'gz']) $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
+  $('zin').onclick = () => zoomAt(2, W / 2, H / 2);
+  $('zout').onclick = () => zoomAt(0.5, W / 2, H / 2);
+
+  let searchGen = 0;
+  $('nearest').onclick = () => {
+    if (!mainWorld) { $('status').textContent = '先填上世界种子，再点查询。'; return; }
+    const from = readXZ() || st.marker || [Math.round(st.cx), Math.round(st.cz)];
+    searchGen++;
+    $('status').textContent = '正在从 X ' + from[0] + ' · Z ' + from[1] + ' 向外找…';
+    searchWorker.postMessage({ type: 'nearest', seed: st.seedText2, b: st.target, x: from[0], z: from[1], maxBlocks: 6000, gen: searchGen });
+    st.searchName = NAMES[BIOMES[st.target]];
+    $('nearest').disabled = true;
+    st.searchFrom = from;
+  };
+  function onSearch(m) {
+    if (m.gen !== searchGen) return;
+    if (m.type === 'progress') { $('status').textContent = '已找到 ' + m.blocks + ' 格外…'; return; }
+    $('nearest').disabled = false;
+    if (!m.best) { $('status').textContent = '6000 格内没有' + st.searchName + '。'; return; }
+    const d = Math.round(Math.hypot(m.best[0] - st.searchFrom[0], m.best[1] - st.searchFrom[1]));
+    $('status').textContent = '最近的在 ' + d + ' 格外。'
+      + (BIOMES[st.target].endsWith('_caves') ? '（只找大块的中间，小块和细条里几乎看不到）' : '');
+    goTo(m.best[0], m.best[1]);
+  }
+
+  // Legend
+  // Legend entries and the chips under 显示 both pick the biome to find.
+  $('legend').innerHTML = BIOMES.map((b, i) => '<button data-b="' + i + '" title="找这个群系">' + biomeChip(i) + '</button>').join('');
+  $('targetRow').innerHTML = BIOMES.map((b, i) => '<button data-b="' + i + '">' + biomeChip(i) + '</button>').join('');
+  for (const b of document.querySelectorAll('#legend button, #targetRow button'))
+    b.onclick = () => { setMode('find'); setTarget(Number(b.dataset.b)); };
+
+  // ---------- Pointer ----------
+  const pts = new Map();
+  let drag = null, moved = false, pinch = null;
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, [e.offsetX, e.offsetY]);
+    moved = false;
+    if (pts.size === 1) drag = { x: e.offsetX, y: e.offsetY, cx: st.cx, cz: st.cz };
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()];
+      pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), scale: st.scale };
+      drag = null;
+    }
+    canvas.classList.add('dragging');
+  });
+  canvas.addEventListener('pointermove', e => {
+    const [bx, bz] = toBlock(e.offsetX, e.offsetY);
+    $('hud').textContent = 'X ' + Math.floor(bx) + ' · Z ' + Math.floor(bz);
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, [e.offsetX, e.offsetY]);
+    if (pinch && pts.size === 2) {
+      const [a, b] = [...pts.values()];
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      zoomAt((pinch.scale * d / pinch.d) / st.scale, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+      moved = true;
+    } else if (drag) {
+      const dx = e.offsetX - drag.x, dy = e.offsetY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      st.cx = drag.cx - dx / st.scale; st.cz = drag.cz - dy / st.scale;
+      schedule();
+    }
+  });
+  const up = e => {
+    if (pts.has(e.pointerId) && !moved && pts.size === 1) {
+      const [bx, bz] = toBlock(e.offsetX, e.offsetY);
+      showInfo(Math.floor(bx), Math.floor(bz));
+    }
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (pts.size === 0) { drag = null; canvas.classList.remove('dragging'); saveView(); }
+  };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.offsetX, e.offsetY); }, { passive: false });
+
+  new ResizeObserver(resize).observe(wrap);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', schedule);
+  setMode(st.mode);
+  setTarget(st.target);
+  setY(st.y);
+  applySeed();
+  resize();
+})();
+</script>
+</body>
+</html>

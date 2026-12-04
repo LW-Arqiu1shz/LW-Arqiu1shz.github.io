@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏机制 · 焚于烈日之下攻略 - 阿秋的小仓库</title>
+<meta name="description" content="焚于烈日之下（Solapocalypsis）的太阳、血月、镀金、工业、磁极等机制和合成表">
+<link rel="icon" type="image/png" href="../img/favicon-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="../img/favicon-white.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:title" content="焚于烈日之下 · 游戏机制">
+<meta property="og:image" content="../img/hero.webp">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">←<span class="full"> 阿秋的<b>小仓库</b></span></a>
+  <nav class="tabs"><a href="./">游戏流程</a><a class="on" href="mechanics.html">游戏机制</a></nav>
+  <div class="title">焚于烈日之下 · 攻略</div>
+  <button class="icon-btn" id="tocBtn" type="button">目录</button>
+  <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"></button>
+</header>
+<aside class="side" id="toc"></aside>
+<div class="shade" id="shade"></div>
+
+<div class="doc">
+  <main>
+  <div class="head">
+    <img src="../img/hero.webp" alt="">
+    <div class="txt">
+      <div class="kicker">SOLAPOCALYPSIS · 游戏机制</div>
+      <h1>焚于烈日之下</h1>
+      <p>太阳、血月、镀金、工业、磁极……东西怎么用、怎么合成，都在这里。</p>
+    </div>
+  </div>
+
+<section id="world" data-g="世界" data-t="这个世界">
+  <h2><span class="n">00</span>这个世界</h2>
+  <h3>主世界</h3>
+  <ul>
+    <li>地面上只有恶地，<b>只有疏林恶地上长树</b>。恶地的山上金矿特别多。</li>
+    <li>地下的<b>繁茂洞穴</b>有水、发光浆果、发光地衣、苔藓、杜鹃树和黏土。</li>
+    <li>永远不会下雨。</li>
+    <li>主世界有要塞和末地传送门。</li>
+  </ul>
+  <h3>下界</h3>
+  <ul>
+    <li>下界<b>是一片虚空，只有下界要塞</b>。要塞范围内都会刷<b>烈焰人</b>和<b>凋灵骷髅</b>。</li>
+    <li>烈焰人打死会掉<b>烈焰人的私房钱</b>：地狱疣、玻璃瓶、萤石粉和其他酿造材料。</li>
+  </ul>
+  <h3>特殊合成</h3>
+  <p>这个世界缺的东西，可以这样做出来：</p>
+  <ul>
+    <li>腐肉放进<b>烟熏炉</b>能熏成皮革。</li>
+    <li>末影之眼 = 末影珍珠 + 烈焰粉。</li>
+    <li>海晶碎片、海晶砂粒拿来做三叉戟。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="末影珍珠" data-r=",绿宝石,|绿宝石,钻石,绿宝石|,绿宝石," data-out="末影珍珠" data-note="绿宝石主要从战利品袋开出来的绿宝石矿来"></div>
+    <div class="recipe" data-name="灵魂沙" data-l="紫水晶碎片,沙子" data-out="灵魂沙" data-note="沙子换成红沙、沙砾、泥土等也行"></div>
+    <div class="recipe" data-name="海晶碎片" data-l="铁粒,铁锭,铁锭" data-out="海晶碎片"></div>
+    <div class="recipe" data-name="海晶砂粒" data-l="铁粒,铁粒,铁锭" data-out="海晶砂粒"></div>
+  </div>
+</section>
+
+<section id="sun" data-g="生存" data-t="太阳">
+  <h2><span class="n">01</span>太阳</h2>
+  <p class="sub">每天日出开始烧，入夜停。第 1 天不烧。</p>
+  <h3>烧灼等级</h3>
+  <p>被晒的时候身上会有「烧灼」效果，等级越高，生命上限掉得越快。</p>
+  <div class="tablewrap"><table>
+    <tr><th>天数</th><th>烧灼等级</th><th>这个高度以上隔着屋顶也会烧</th><th>每掉 1 点生命上限要晒</th></tr>
+    <tr><td>1</td><td>—</td><td>不烧</td><td>—</td></tr>
+    <tr><td>2–5</td><td>1</td><td>Y ≥ 64</td><td>10 秒</td></tr>
+    <tr><td>6–10</td><td>2</td><td>Y ≥ 48</td><td>8 秒</td></tr>
+    <tr><td>11–15</td><td>3</td><td>Y ≥ 32</td><td>6 秒</td></tr>
+    <tr><td>16–20</td><td>4</td><td>Y ≥ 16</td><td>4 秒</td></tr>
+    <tr><td>21–100</td><td>5</td><td>Y ≥ 0，之后每 5 天降 4 格（第 100 天 Y ≥ -60）</td><td>2 秒</td></tr>
+    <tr><td>101 以后</td><td>6</td><td>到处都烧</td><td>1 秒</td></tr>
+  </table></div>
+  <ul>
+    <li>在那个高度以下，只有<b>直接晒到太阳</b>才会烧，比如站在露天的竖井底下。</li>
+    <li>下界和末地也会烧，但烧灼等级低 2 级（头顶有遮挡低 3 级）。</li>
+    <li>从第 2 天开始，<b>那个高度以上的水会被蒸发</b>，水只留得住在它下面。</li>
+    <li>动物和掉在地上的东西被太阳晒到也会着火，别把东西丢在外面。</li>
+  </ul>
+  <h3>生命上限</h3>
+  <ul>
+    <li>被晒会<b>扣生命上限</b>。</li>
+    <li>不被晒的时候会<b>自己慢慢回来</b>：躲开太阳 10 秒后，每 10 秒回 1 点。</li>
+    <li>生命上限掉到底（只剩 1 点，有防晒时 6 点）还在晒，就会着上<b>烈阳之炎</b>，每秒扣血。</li>
+  </ul>
+  <h3>晒伤宝</h3>
+  <p>吃一个马上补回 5 点生命上限（正在被晒时补 4 点）。之后冷却 30 秒，不被晒时冷却快 3 倍（10 秒）。</p>
+  <h3>耐晒王</h3>
+  <ul>
+    <li>吃了以后 5 分钟有「防晒」效果：<b>烧灼等级降 2 级</b>，生命上限最多掉到 6 点。出远门前吃一个。</li>
+    <li>防晒霜是易燃的：真着了烈阳之炎，伤害会翻倍。</li>
+    <li>吃完要等 1 秒才能吃下一个。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="晒伤宝" data-r="铁粒,金块,铁粒|铁粒,发光浆果,铁粒|铁粒,铁粒,铁粒" data-out="晒伤宝"></div>
+    <div class="recipe" data-name="耐晒王" data-r="铁粒,钻石块,铁粒|铁粒,发光地衣,铁粒|铁粒,铁粒,铁粒" data-out="耐晒王"></div>
+  </div>
+</section>
+
+<section id="night" data-t="夜晚与血月">
+  <h2><span class="n">02</span>夜晚与血月</h2>
+  <h3>血月</h3>
+  <ul>
+    <li>每晚都会刷怪，越往后越多。</li>
+    <li><b>第 5、10、15、20……夜是血月</b>：会出现<b>精英怪</b>。</li>
+    <li>从<b>第 15 夜</b>起，血月还会出现<b>首领精英怪</b>（僵尸、骷髅、苦力怕三种首领）。</li>
+    <li>每次血月过后，平时的刷怪也会永久变多。</li>
+  </ul>
+  <div class="tip"><b>第 15 夜</b> 会非常恐怖：怪物会直接出现在你身边，躲在基地里也没用。</div>
+  <h3>战利品袋</h3>
+  <p>精英和首领会掉<b>战利品袋</b> / <b>珍贵战利品袋</b>，右键打开：几种矿石（可能有钻石和绿宝石）、下界石英、经验和附魔之瓶。</p>
+  <h3>血红吊坠</h3>
+  <p>晚上用能召唤血月，血月时用能召唤首领。想多刷战利品时用。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="血红吊坠" data-r="铁链,铁链,铁链|下界合金锭,红石块,下界合金锭|,下界合金锭," data-out="血红吊坠"></div>
+  </div>
+</section>
+
+<section id="gild" data-g="变强" data-t="镀金">
+  <h2><span class="n">03</span>镀金</h2>
+  <p class="sub">金源工艺。镀得越高，武器越疼、盔甲越硬。挺贵的，金子够多了再开始。</p>
+  <ol>
+    <li><b>金源铸模</b>（8 金锭围 1 铁锭）+ 金块 → <b>金源镀板</b>，铸模能反复用。铸模可以升级成复合（钻石）、聚融（下界合金碎片），做出更高级的镀板。</li>
+    <li><b>魔金之核</b>拆开得到 4 个<b>金镀锻造模板</b>。</li>
+    <li>在锻造台里放「金镀锻造模板 + 装备 + 镀板」，依次镀上 <b>镀金 I / II / III</b>。已经附魔的装备也能镀。</li>
+  </ol>
+  <div class="recipes">
+    <div class="recipe" data-name="魔金之核" data-r=",金块,|金块,青金石块,金块|,金块," data-out="魔金之核"></div>
+    <div class="recipe" data-name="附魔金苹果" data-l="金苹果,魔金之核" data-out="附魔金苹果"></div>
+  </div>
+</section>
+
+<section id="enchant" data-t="自动附魔">
+  <h2><span class="n">04</span>自动附魔</h2>
+  <p><b>金源自动附魔机</b>（工业时代）用电做铁砧的活。</p>
+  <ul>
+    <li>最厉害的是能把<b>两个同等级的附魔合成高一级</b>，一直合到<b>原上限的 2 倍</b>（比如锋利 X），越往上越费电、越费时间。</li>
+    <li>也能把装备上的附魔转到书上。</li>
+  </ul>
+</section>
+
+<section id="ar" data-t="古金极锻">
+  <h2><span class="n">05</span>古金极锻</h2>
+  <p class="sub">镀金 III 以后。</p>
+  <h3>金源装配站</h3>
+  <p>任意镀金物品 + 圆石，合成 2 个<b>破损金源部件</b>；放进装配站赋源，得到带 3 条随机词条的部件；再在铁砧上把它合到<b>镀金 III</b> 的装备上。</p>
+  <h3>勋章和符文</h3>
+  <p>放在背包里就生效。比如幽灵勋章（双击 <span class="k">R</span> 闪避）、迅影符文（移速 +15%）、虹吸符文（攻击回血）、贪婪符文（经验翻倍、稀有掉落更多）。</p>
+  <h3>永不消耗的道具</h3>
+  <ul>
+    <li>永恒药水、复苏图腾、终末之影珍珠、虚空箭袋。</li>
+    <li><b>异界行囊</b>：能装 9 组东西，死了也不掉。</li>
+    <li><b>不死图腾</b>可以直接用金子和绿宝石合成。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="永恒药水" data-r=",魔金之核,|魔金之核,任意药水,魔金之核|,魔金之核," data-out="永恒药水"></div>
+    <div class="recipe" data-name="复苏图腾" data-r=",魔金之核,|魔金之核,不死图腾,魔金之核|,魔金之核," data-out="复苏图腾"></div>
+    <div class="recipe" data-name="不死图腾" data-r="金锭,金块,金锭|绿宝石,绿宝石块,绿宝石|,绿宝石," data-out="不死图腾"></div>
+  </div>
+</section>
+
+<section id="power" data-g="工业时代" data-t="发电">
+  <h2><span class="n">06</span>发电</h2>
+  <div class="tablewrap"><table>
+    <tr><th>发电机</th><th>发电</th><th>条件</th></tr>
+    <tr><td>风驱金源能量发生器</td><td>1u/s</td><td>放哪都行</td></tr>
+    <tr><td>水驱金源能量发生器</td><td>3u/s</td><td>放进水里</td></tr>
+    <tr><td>火驱金源能量发生器</td><td>10u/s</td><td>烧燃料</td></tr>
+    <tr><td>魔驱金源能量发生器</td><td>50u/s</td><td>烧魔金之核等</td></tr>
+  </table></div>
+  <ul>
+    <li><b>金源蓄能电容</b>存电，最多 60000u。</li>
+    <li><b>金源能量传输线</b>把机器连成一张网：拿着它 <span class="k">Ctrl</span>+左键选起点，<span class="k">Ctrl</span>+右键选终点。</li>
+  </ul>
+</section>
+
+<section id="ores" data-t="矿物产线">
+  <h2><span class="n">07</span>矿物产线</h2>
+  <h3>四种机器</h3>
+  <ul>
+    <li><b>资源发生器</b>：用电刷方块。沙砾发生器 5u/s、黏土发生器 10u/s、黑曜石发生器 50u/s，每秒出一块。</li>
+    <li><b>金源筛洗机</b>：筛洗沙砾或黏土，得到闪亮碎块 / 碎片 / 碎粒；再洗一次就能看出里面是什么矿。</li>
+    <li><b>金源粉碎机</b>：粗矿碎成 2 个，矿石产量翻倍。</li>
+    <li><b>金源超级熔炉</b>：用电烧炼，可以切换速度（越快越费电）。</li>
+  </ul>
+  <p>机器之间用<b>无线物流管道</b>连起来：<span class="k">Alt</span>+左键选起点，<span class="k">Alt</span>+右键选终点。</p>
+  <h3>虹彩印记</h3>
+  <p>贴在资源发生器或火驱、魔驱发电机上，让它超频：更快、出更多，也更费电。次数用完了，在工作台里用魔金之核补。</p>
+</section>
+
+<section id="farm" data-t="自动农场与刷怪">
+  <h2><span class="n">08</span>自动农场与刷怪</h2>
+  <ul>
+    <li><b>金源坷垃机</b>：消耗骨粉和电，催熟范围内的作物和树苗。</li>
+    <li><b>金源伐木模块</b>：连锁砍树。配上树苗和坷垃机就是自动木场。</li>
+    <li><b>金源引力匣</b>：把掉落物吸进来。</li>
+    <li><b>挂机志愿者</b>：玩家模式下加载周围区块、允许刷怪；仇恨模式下吸引周围的怪。</li>
+    <li><b>金源圆锯刃槽</b>：装上圆锯刃片和任意近战武器，自动砍范围内的怪，经验能存起来取走。</li>
+  </ul>
+</section>
+
+<section id="poles" data-g="终局" data-t="虹彩磁极">
+  <h2><span class="n">09</span>虹彩磁极</h2>
+  <p>先合成<b>无色虹彩磁极</b>（第 10 夜以后才能合成），把它放到对应的地方，它就会转变成那种颜色；再按要求给它充能。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="无色虹彩磁极" data-r=",玻璃,|玻璃,磁石,玻璃|,玻璃," data-out="无色虹彩磁极"></div>
+    <div class="recipe" data-name="粉「希望」磁极" data-l="无色虹彩磁极,下界之星" data-out="粉色磁极"></div>
+  </div>
+  <h3>八种颜色</h3>
+  <div class="tablewrap"><table class="colors">
+    <tr><th>颜色</th><th>放在哪里转变</th><th>怎么充能</th></tr>
+    <tr><td><span class="dot" style="background:#d33"></span>红「血色」</td><td>血月期间放在主世界</td><td>在它 40 格内杀精英和首领</td></tr>
+    <tr><td><span class="dot" style="background:#f08a24"></span>橙「炎阳」</td><td>白天放在露天的红沙上</td><td>太阳照着它时，待在它 16 格内（带上耐晒王）</td></tr>
+    <tr><td><span class="dot" style="background:#e8c21c"></span>黄「烈焰」</td><td>放在下界</td><td>它会吸收周围 8 格的岩浆源，吸够 8 格</td></tr>
+    <tr><td><span class="dot" style="background:#4caf50"></span>绿「生机」</td><td>放在 Y≥64 能种树苗的方块（泥土、草方块）上</td><td>用大量骨粉施肥（白天效率翻倍）</td></tr>
+    <tr><td><span class="dot" style="background:#26b5c4"></span>青「流水」</td><td>放在滴水石块上</td><td>放到滴水石锥下面接水滴</td></tr>
+    <tr><td><span class="dot" style="background:#3d6fe0"></span>蓝「魔能」</td><td>放在铁砧上</td><td>在它 16 格内花经验，或空手潜行右键直接喂经验（效率翻倍）</td></tr>
+    <tr><td><span class="dot" style="background:#9b4fd6"></span>紫「共鸣」</td><td>放在末地 Y0~4 的哭泣黑曜石上</td><td>用紫水晶碎片调频</td></tr>
+    <tr><td><span class="dot" style="background:#f28ab8"></span>粉「希望」</td><td>和下界之星一起合成</td><td>合成出来就是满的</td></tr>
+  </table></div>
+  <p>红、蓝、紫随血月次数充得更快，橙、黄、绿、青随太阳变强充得更快。</p>
+</section>
+
+<section id="raid" data-t="异变突袭">
+  <h2><span class="n">10</span>异变突袭</h2>
+  <ul>
+    <li>把密钥用在<b>下界合金块</b>上，得到<b>未完成的磁极核心</b>；<b>白天</b>对它按住 <span class="k">Shift</span> + 右键 3 秒开启。</li>
+    <li>空气墙会把大家围起来，一波一波地打，最后是首领。<b>入夜还没打完就失败</b>。</li>
+    <li>突袭里的怪伤害很高、不怕火，精英会刷在你身边 4~8 格。死了要等一会儿才能复活。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="太阳磁扰动相位共轭密钥" data-r="无色虹彩磁极,无色虹彩磁极,无色虹彩磁极|无色虹彩磁极,唱片机,无色虹彩磁极|无色虹彩磁极,无色虹彩磁极,无色虹彩磁极" data-out="密钥" data-note="8 种颜色都集齐过才能合成"></div>
+  </div>
+</section>
+
+<section id="beacon" data-t="磁极灯塔">
+  <h2><span class="n">11</span>磁极灯塔</h2>
+  <ul>
+    <li>8 座<b>虹彩磁极信标</b>，8 种颜色各一座。</li>
+    <li>每座信标下面铺满 <b>4 层</b>信标底座（金块、铁块、钻石块、绿宝石块、下界合金块都行），<b>8 座都要满级，光柱要能直通天空</b>。</li>
+    <li>8 座信标可以<b>共用底座</b>，挤在一起搭，总共 300 块左右就够了。几种底座方块也可以混着用。</li>
+    <li>放在磁极核心周围 16 格内的 8 个方向（北、东北、东……各一座，颜色顺序随意），高低差不超过 4 格。</li>
+    <li><b>白天</b>对磁极核心按住 <span class="k">Shift</span> + 右键 3 秒启动。</li>
+  </ul>
+  <div class="recipes">
+    <div class="recipe" data-name="虹彩磁极信标" data-r="玻璃,玻璃,玻璃|玻璃,某种颜色的磁极,玻璃|黑曜石,黑曜石,黑曜石" data-out="同色信标"></div>
+  </div>
+</section>
+
+  <footer>焚于烈日之下 · Solapocalypsis — <a href="../">阿秋的小仓库</a></footer>
+  </main>
+  <aside class="outline"><div class="box" id="outline"></div></aside>
+</div>
+<script src="wiki.js"></script>
+</body>
+</html>

@@ -19,6 +19,7 @@
  *   series   小分类名（比如 "金源工艺系列"），选了分区后小分类栏按它列；不写就归到「未分类」
  *            软件写做给谁/哪一类（如 "桌面小帮手"），插件写给哪个软件做的（如 "EchoMusic"）
  *   links    额外的按钮：[{ text: "按钮文字", url: "链接" }]
+ *   wiki     这个作品的攻略页（网站里的路径，比如 "solapocalypsis/"），卡片上出现「攻略」按钮，置顶大图也点进这里
  */
 const WORKS = [
   // ---------- 焚于烈日之下 ----------
@@ -26,7 +27,7 @@ const WORKS = [
     id: "solapocalypsis", type: "mod", modid: "solapocalypsis", status: "dev", featured: true,
     name: "焚于烈日之下", en: "Solapocalypsis",
     desc: "太阳失稳，即将焚尽世界。作为「磁极灯塔计划」最后的参与者，实验助手，活下去，拯救这个世界吧。",
-    cover: "img/solapocalypsis.webp", banner: "img/hero.webp",
+    cover: "img/solapocalypsis.webp", banner: "img/hero.webp", wiki: "solapocalypsis/",
     versions: { NeoForge: ["26.1.2"] },
   },
 
