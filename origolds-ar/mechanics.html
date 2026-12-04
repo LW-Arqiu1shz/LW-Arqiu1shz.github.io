@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机制改动 · 古金极锻百科 - 阿秋的小仓库</title>
+<meta name="description" content="金源工艺：古金极锻（OriGolds: Ancient Reforge）的弹药顺序、弩射烟花、贪婪符文掉落、按键和指令">
+<link rel="icon" type="image/png" href="../img/favicon-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="../img/favicon-white.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:title" content="金源工艺：古金极锻 · 机制改动">
+<meta property="og:image" content="../img/origolds-ar.webp">
+<link rel="stylesheet" href="../origolds/wiki.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">←<span class="full"> 阿秋的<b>小仓库</b></span></a>
+  <nav class="tabs"><a href="./">物品与赋源</a><a class="on" href="mechanics.html">机制改动</a></nav>
+  <div class="title">金源工艺：古金极锻 · 百科</div>
+  <button class="icon-btn" id="tocBtn" type="button">目录</button>
+  <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"></button>
+</header>
+<aside class="side" id="toc"></aside>
+<div class="shade" id="shade"></div>
+
+<div class="doc">
+  <main>
+  <div class="head">
+    <img src="../img/origolds-ar.webp" alt="">
+    <div class="txt">
+      <div class="kicker">ORIGOLDS: ANCIENT REFORGE · 机制改动</div>
+      <h1>金源工艺：古金极锻</h1>
+      <p>弹药顺序、弩射烟花、贪婪符文的掉落，还有按键和指令。</p>
+    </div>
+  </div>
+
+<section id="ammo" data-g="战斗" data-t="弹药顺序">
+  <h2><span class="n">00</span>弹药顺序</h2>
+  <p>弓、弩、钩爪弩炮取弹药时，统一按这个顺序找，<b>谁在前面用谁</b>：</p>
+  <ol class="timeline">
+    <li><b>副手</b></li>
+    <li><b>异界行囊</b> 1 ~ 9 格（装备着时）</li>
+    <li><b>快捷栏</b> 1 ~ 9 格</li>
+    <li><b>背包</b> 1 ~ 27 格</li>
+  </ol>
+  <ul>
+    <li>不分普通箭、药水箭还是烟花火箭。</li>
+    <li>虚空箭袋按它里面装的东西算，用了不消耗。</li>
+    <li>弩也能用背包里的烟花火箭了。</li>
+  </ul>
+</section>
+
+<section id="rocket" data-t="弩射烟花">
+  <h2><span class="n">01</span>弩射烟花</h2>
+  <p>弩射烟花的基础规则由<a href="../origolds/mechanics.html">金源工艺</a>负责（1.1.4 起）：</p>
+  <ul>
+    <li>伤害按弩的射弹伤害算（9 点），计入镀金和空中远程暴击。</li>
+    <li>只在撞到方块或可攻击的生物时爆炸；带烟火之星的有 5 格溅射。</li>
+    <li>飞出 128 格熄灭。</li>
+  </ul>
+  <p>古金极锻在这之上加了<a href="./#traits">词条</a>：<b>攻击</b>、<b>暴伤</b>、<b>穿甲</b>对弩和钩爪弩炮射出的烟花同样有效。</p>
+</section>
+
+<section id="greed" data-t="贪婪符文的掉落">
+  <h2><span class="n">02</span>贪婪符文的掉落</h2>
+  <p>带着贪婪符文（或野兽符文、永夜擢升之证）击杀生物时：</p>
+  <ul>
+    <li><b>经验翻倍。</b></li>
+    <li>按生物的掉落表，每个掉落池另外再判定一次：
+      <ul>
+        <li><b>稀有掉落</b>（原本概率不超过 20%）：概率 <b>×10</b>，比如凋灵骷髅头。</li>
+        <li><b>普通掉落</b>（概率高于 20%，或者没有概率限制）：按原概率再掷一次，期望大约翻倍。</li>
+      </ul>
+    </li>
+    <li>其他掉落条件照常检查。比如《Lava Chicken》唱片只有骑鸡的小僵尸才掉，带着符文也一样。</li>
+  </ul>
+</section>
+
+<section id="keys" data-g="操作" data-t="按键一览">
+  <h2><span class="n">03</span>按键一览</h2>
+  <p class="sub">带「可改」的在「选项 → 按键绑定 → 金源工艺」里改。</p>
+  <div class="tablewrap"><table>
+    <tr><th>物品</th><th>操作</th><th>效果</th></tr>
+    <tr><td>幽灵勋章</td><td>双击 <span class="k">R</span>（可改）</td><td>闪避 0.75 秒</td></tr>
+    <tr><td rowspan="2">刺客勋章</td><td>按住 <span class="k">空格</span>（可改）+ 双击方向键</td><td>冲刺</td></tr>
+    <tr><td>双击 <span class="k">Tab</span></td><td>向上大跳</td></tr>
+    <tr><td rowspan="3">月亮行者勋章</td><td>按住 <span class="k">空格</span>（可改）+ 双击潜行</td><td>反转重力</td></tr>
+    <tr><td>按住潜行 + 双击 <span class="k">空格</span>（可改）</td><td>月球重力</td></tr>
+    <tr><td>空中按住潜行</td><td>重力翻倍</td></tr>
+    <tr><td rowspan="5">钩爪弩炮</td><td>左键</td><td>把自己拉过去</td></tr>
+    <tr><td>潜行 + 左键</td><td>把生物拉过来</td></tr>
+    <tr><td>潜行 + 右键</td><td>停下拉拽</td></tr>
+    <tr><td>潜行 + 中键</td><td>松开钩爪</td></tr>
+    <tr><td><span class="k">Ctrl</span> + 中键</td><td>开关路径预览</td></tr>
+    <tr><td rowspan="2">自循环附魔之瓶</td><td>右键</td><td>扔出 10 点经验</td></tr>
+    <tr><td><span class="k">Ctrl</span> + 右键</td><td>扔出全部经验</td></tr>
+    <tr><td rowspan="4">金源无线连接装置</td><td><span class="k">Shift</span> + 中键</td><td>开关显示模式</td></tr>
+    <tr><td><span class="k">Shift</span> + 左键 / 右键</td><td>选起点 / 终点</td></tr>
+    <tr><td><span class="k">Delete</span> / <span class="k">Backspace</span></td><td>删除 / 反转指着的线路</td></tr>
+    <tr><td><span class="k">Ctrl</span> + <span class="k">Z</span> / <span class="k">Y</span></td><td>撤销 / 重做</td></tr>
+    <tr><td rowspan="3">金源无线遥控开关</td><td><span class="k">Shift</span> + 左键</td><td>绑定方块</td></tr>
+    <tr><td>右键</td><td>远程使用</td></tr>
+    <tr><td>潜行 + 中键</td><td>开关显示模式</td></tr>
+    <tr><td>追溯指针</td><td>右键</td><td>传送回重生点</td></tr>
+    <tr><td>异界行囊</td><td><span class="k">Shift</span> + 右键方块</td><td>放在地上</td></tr>
+    <tr><td>测伤志愿者</td><td>潜行 + 右键</td><td>收回</td></tr>
+  </table></div>
+</section>
+
+<section id="command" data-t="指令">
+  <h2><span class="n">04</span>指令</h2>
+  <p>直接改手持物品的词条，需要管理员权限：</p>
+  <p><code>/orimodify &lt;目标&gt; module clear</code>　清空全部词条</p>
+  <p><code>/orimodify &lt;目标&gt; module install &lt;词条&gt; &lt;数值&gt;</code>　加一条词条</p>
+  <p><code>/orimodify &lt;目标&gt; module remove &lt;词条&gt;</code>　删掉一条词条</p>
+  <p><code>/orimodify &lt;目标&gt; module set &lt;词条&gt; &lt;数值&gt;</code>　改一条词条的数值</p>
+  <ul>
+    <li>词条名：<code>atk</code> <code>critdmg</code> <code>dur</code> <code>tooleff</code> <code>pen</code> <code>arm</code> <code>armt</code>（对照表见<a href="./#traits">词条</a>）。</li>
+    <li>数值单位是百分比，写 <code>50</code> 就是 +50%。可以超出赋源抽到的范围。</li>
+  </ul>
+</section>
+
+<section id="config" data-t="设置">
+  <h2><span class="n">05</span>设置</h2>
+  <p>1.21.1 版有客户端设置 <code>config/origolds_ar-client.toml</code>，也可以在模组列表里点「配置」修改：</p>
+  <div class="tablewrap"><table>
+    <tr><th>设置</th><th>可选</th><th>说明</th></tr>
+    <tr><td><code>wireStyle</code></td><td><code>NEO</code>（默认）/ <code>CLASSIC</code></td><td>无线红石线路的样子：发光线带 / 原来的细线</td></tr>
+  </table></div>
+  <p>26.x 版只有 NEO 样式，没有这个设置。</p>
+</section>
+
+  <footer>金源工艺：古金极锻 · OriGolds: Ancient Reforge — <a href="../">阿秋的小仓库</a> · <a href="https://github.com/LW-Arqiu1shz/OriGolds-Ancient-Reforge" target="_blank" rel="noopener">GitHub</a></footer>
+  </main>
+  <aside class="outline"><div class="box" id="outline"></div></aside>
+</div>
+<script src="../origolds/wiki.js"></script>
+</body>
+</html>

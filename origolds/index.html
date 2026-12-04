@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物品与镀金 · 金源工艺百科 - 阿秋的小仓库</title>
+<meta name="description" content="金源工艺（OriGolds）的物品、合成表和镀金玩法">
+<link rel="icon" type="image/png" href="../img/favicon-black.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="../img/favicon-white.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:title" content="金源工艺 · 物品与镀金">
+<meta property="og:image" content="../img/origolds.webp">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">←<span class="full"> 阿秋的<b>小仓库</b></span></a>
+  <nav class="tabs"><a class="on" href="./">物品与镀金</a><a href="mechanics.html">机制改动</a></nav>
+  <div class="title">金源工艺 · 百科</div>
+  <button class="icon-btn" id="tocBtn" type="button">目录</button>
+  <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"></button>
+</header>
+<aside class="side" id="toc"></aside>
+<div class="shade" id="shade"></div>
+
+<div class="doc">
+  <main>
+  <div class="head">
+    <img src="../img/origolds.webp" alt="">
+    <div class="txt">
+      <div class="kicker">ORIGOLDS · 物品与镀金</div>
+      <h1>金源工艺</h1>
+      <p>让金制装备不再垃圾，让镀金大法重出江湖，让附魔苹果成功复活。让金子再次伟大！</p>
+    </div>
+  </div>
+
+<section id="intro" data-g="开始" data-t="关于金源工艺">
+  <h2><span class="n">00</span>关于金源工艺</h2>
+  <p>金源工艺做了三件事：</p>
+  <ul>
+    <li><b>重做原版金装备</b>：金工具、金盔甲的耐久和属性大幅提高，金镐能挖铁镐能挖的东西。</li>
+    <li><b>加入镀金</b>：在锻造台里给武器、工具、弓弩、盔甲镀上 <span class="lv">I</span> <span class="lv">II</span> <span class="lv">III</span> 级金，属性一级比一级高。</li>
+    <li><b>附魔金苹果可以合成了</b>：金苹果 + 魔金之核。</li>
+  </ul>
+  <p>另外还调整了不少战斗机制（暴击、远程武器、多重射击、弩射烟花、无敌帧……），都写在<a href="mechanics.html">机制改动</a>那一栏。</p>
+  <h3>支持的版本</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Minecraft</th><th>加载器</th><th>备注</th></tr>
+    <tr><td>1.21.1</td><td>NeoForge</td><td>没有长矛相关内容</td></tr>
+    <tr><td>26.1.2</td><td>NeoForge</td><td></td></tr>
+    <tr><td>26.3</td><td>NeoForge</td><td></td></tr>
+  </table></div>
+  <ul>
+    <li>加了新物品，<b>客户端和服务端都要装</b>。</li>
+    <li>装了 <a href="https://jei.mezz.net/" target="_blank" rel="noopener">JEI</a> 可以直接查所有合成表。</li>
+    <li>金源工艺是《古金极锻》《工业时代》《源金渴望》这几个附属模组的前置。懒得分别下载的话，可以装<b>金源工艺 · 合</b>，一个 jar 包含金源工艺、古金极锻和工业时代。</li>
+  </ul>
+  <div class="tip blue"><b>说明</b>　本页按 <b>1.1.5</b> 版写，数值都是从模组代码里核对的。</div>
+</section>
+
+<section id="items" data-g="物品" data-t="物品一览">
+  <h2><span class="n">01</span>物品一览</h2>
+  <p class="sub">金源工艺一共加了 8 个物品，都在创造模式的「金源工艺」标签页里。</p>
+  <div class="tablewrap"><table class="items">
+    <tr><th></th><th>物品</th><th>用途</th></tr>
+    <tr><td><img class="ico" src="img/magigold_core.png" alt=""></td><td>魔金之核</td><td>金源工艺系列的核心材料。拆成 4 个金镀锻造模板，或者和金苹果合成附魔金苹果。附属模组里也经常用到。</td></tr>
+    <tr><td><img class="ico" src="img/origold_coating_smithing_template.png" alt=""></td><td>金镀锻造模板</td><td>镀金时放在锻造台的模板槽，每镀一级用掉一个。</td></tr>
+    <tr><td><img class="ico" src="img/origold_mold.png" alt=""></td><td>金源铸模</td><td>和金块一起合成金源镀板，铸模会还给你。</td></tr>
+    <tr><td><img class="ico" src="img/compound_origold_mold.png" alt=""></td><td>复合金源铸模</td><td>和金块一起合成复合金源镀板。</td></tr>
+    <tr><td><img class="ico" src="img/polyfusive_origold_mold.png" alt=""></td><td>聚融金源铸模</td><td>和金块一起合成聚融金源镀板。</td></tr>
+    <tr><td><img class="ico" src="img/origold_coatboard.png" alt=""></td><td>金源镀板</td><td>没镀金 → 镀金 <span class="lv">I</span></td></tr>
+    <tr><td><img class="ico" src="img/compound_origold_coatboard.png" alt=""></td><td>复合金源镀板</td><td>镀金 <span class="lv">I</span> → 镀金 <span class="lv">II</span></td></tr>
+    <tr><td><img class="ico" src="img/polyfusive_origold_coatboard.png" alt=""></td><td>聚融金源镀板</td><td>镀金 <span class="lv">II</span> → 镀金 <span class="lv">III</span></td></tr>
+  </table></div>
+</section>
+
+<section id="core" data-t="魔金之核与锻造模板">
+  <h2><span class="n">02</span>魔金之核与锻造模板</h2>
+  <p>魔金之核用 4 个金块围住 1 个青金石块。一个魔金之核能拆成 <b>4 个</b>金镀锻造模板。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="魔金之核" data-r=",金块,|金块,青金石块,金块|,金块," data-out="魔金之核"></div>
+    <div class="recipe" data-name="金镀锻造模板" data-l="魔金之核" data-out="金镀锻造模板 ×4"></div>
+  </div>
+</section>
+
+<section id="molds" data-t="铸模与镀板">
+  <h2><span class="n">03</span>铸模与镀板</h2>
+  <p>镀板要用铸模来铸：<b>铸模 + 金块 → 镀板</b>。铸模合成完会留在工作台里，可以一直用。</p>
+  <h3>三种铸模</h3>
+  <p>后两种铸模要用上一级铸模来做（这一步会把上一级铸模用掉）。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="金源铸模" data-r="金锭,金锭,金锭|金锭,铁锭,金锭|金锭,金锭,金锭" data-out="金源铸模"></div>
+    <div class="recipe" data-name="复合金源铸模" data-r="钻石,钻石,钻石|钻石,金源铸模,钻石|钻石,钻石,钻石" data-out="复合金源铸模"></div>
+    <div class="recipe" data-name="聚融金源铸模" data-r="下界合金碎片,下界合金碎片,下界合金碎片|下界合金碎片,复合金源铸模,下界合金碎片|下界合金碎片,下界合金碎片,下界合金碎片" data-out="聚融金源铸模" data-note="要 8 个下界合金碎片"></div>
+  </div>
+  <h3>三种镀板</h3>
+  <div class="recipes">
+    <div class="recipe" data-name="金源镀板" data-l="金源铸模,金块" data-out="金源镀板" data-note="铸模返还"></div>
+    <div class="recipe" data-name="复合金源镀板" data-l="复合金源铸模,金块" data-out="复合金源镀板" data-note="铸模返还"></div>
+    <div class="recipe" data-name="聚融金源镀板" data-l="聚融金源铸模,金块" data-out="聚融金源镀板" data-note="铸模返还"></div>
+  </div>
+  <div class="tip"><b>小提示</b>　做了高级铸模，低级铸模就没了。想同时做几种镀板的话，记得多做几个铸模。</div>
+</section>
+
+<section id="gilding" data-g="镀金" data-t="怎么镀金">
+  <h2><span class="n">04</span>怎么镀金</h2>
+  <p>在<b>锻造台</b>里放：<b>金镀锻造模板 + 要镀金的装备 + 对应的镀板</b>。一次升一级，不能跳级。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="镀金 I（锻造台）" data-r="金镀锻造模板,装备,金源镀板" data-out="镀金 I 装备"></div>
+    <div class="recipe" data-name="镀金 II（锻造台）" data-r="金镀锻造模板,镀金 I 装备,复合金源镀板" data-out="镀金 II 装备"></div>
+    <div class="recipe" data-name="镀金 III（锻造台）" data-r="金镀锻造模板,镀金 II 装备,聚融金源镀板" data-out="镀金 III 装备"></div>
+  </div>
+  <h3>什么能镀金</h3>
+  <ul>
+    <li><b>武器和工具</b>：剑、斧、镐、锹、锄、重锤、三叉戟、长矛等，有耐久、能附魔、有攻击力就行。</li>
+    <li><b>弓和弩</b>。</li>
+    <li><b>盔甲</b>：头盔、胸甲、护腿、靴子。</li>
+  </ul>
+  <p>不只金装备，<b>任何材质</b>都能镀，钻石剑、下界合金甲都可以。<b>已经附魔的装备也能镀金</b>，附魔会保留。</p>
+  <h3>镀满一件要多少金子</h3>
+  <p>每升一级用掉 1 个锻造模板和 1 块镀板，也就是 ¼ 个魔金之核 + 1 个金块。镀到 <span class="lv">III</span> 一共大约要 <b>6 个金块和 ¾ 个青金石块</b>（不算铸模）。</p>
+  <h3>镀金以后</h3>
+  <ul>
+    <li>物品名字下面会写「镀金 I / II / III」，按住 <span class="k">Ctrl</span> 能看到具体加成。</li>
+    <li>镀金物品会有一层金色的「呼吸」光效，颜色和强度可以在配置里改。</li>
+    <li>每一级加多少，看<a href="mechanics.html#gild-stats">机制改动 → 镀金效果</a>。</li>
+  </ul>
+</section>
+
+<section id="wash" data-t="洗掉镀金">
+  <h2><span class="n">05</span>洗掉镀金</h2>
+  <p>拿着镀金的东西<b>右键装了水的炼药锅</b>，会用掉一格水，镀金降一级。</p>
+  <ul>
+    <li>洗掉的镀板和模板不会还给你。</li>
+    <li>如果降级以后耐久上限变小了，装备至少会留 1 点耐久，不会被直接洗坏。</li>
+  </ul>
+</section>
+
+<section id="apple" data-g="其他" data-t="附魔金苹果">
+  <h2><span class="n">06</span>附魔金苹果</h2>
+  <p>原版附魔金苹果只能在箱子里找，现在可以合成了。</p>
+  <div class="recipes">
+    <div class="recipe" data-name="附魔金苹果" data-l="金苹果,魔金之核" data-out="附魔金苹果"></div>
+  </div>
+</section>
+
+<section id="adv" data-t="进度">
+  <h2><span class="n">07</span>进度</h2>
+  <p>金源工艺有一套自己的进度。</p>
+  <div class="tablewrap"><table>
+    <tr><th>进度</th><th>怎么完成</th></tr>
+    <tr><td>千金与万艺之源</td><td>拿到一个金锭</td></tr>
+    <tr><td>炉心初铸</td><td>做出第一个魔金之核</td></tr>
+    <tr><td>镀金时代</td><td>给任意装备镀金</td></tr>
+    <tr><td>金上加金</td><td>把任意装备镀到 2 级</td></tr>
+    <tr><td>金闪耀目</td><td>把任意装备镀到 3 级</td></tr>
+    <tr><td>神果重生</td><td>合成附魔金苹果</td></tr>
+    <tr><td>三器齐金</td><td>同时拥有镀金 III 或以上的剑、镐、斧</td></tr>
+    <tr><td>金闪覆身</td><td>同时拥有镀金 III 或以上的全套盔甲</td></tr>
+    <tr><td>金源极意</td><td>穿着全套镀金 III 盔甲、带着镀金 III 的剑、镐、斧时，吃下附魔金苹果</td></tr>
+  </table></div>
+</section>
+
+  <footer>金源工艺 · OriGolds — <a href="../">阿秋的小仓库</a> · <a href="https://github.com/LW-Arqiu1shz/OriGolds" target="_blank" rel="noopener">GitHub</a></footer>
+  </main>
+  <aside class="outline"><div class="box" id="outline"></div></aside>
+</div>
+<script src="wiki.js"></script>
+</body>
+</html>
