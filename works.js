@@ -173,7 +173,7 @@ const WORKS = [
   },
   {
     id: "zerodime", type: "app", status: "dev", series: "神秘页游",
-    name: "零维终焉", en: "Zerodime",
+    name: "零维终焉", en: "ZeroDime",
     desc: "原创的几何风纵版射击，纯网页制作，双击打开就能玩~ 13 架战机，每架都有专属的装甲、副炮和僚机，可以自由搭配。",
     cover: "img/zerodime.webp",
     platform: ["浏览器"],
