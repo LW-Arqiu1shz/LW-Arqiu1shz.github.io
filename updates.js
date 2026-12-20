@@ -9,6 +9,28 @@
  *   items    更新内容，一条一行
  */
 const UPDATES = [
+  { date: "2026-12-12", work: "arqiucore", version: "1.1.0", items: [
+    "新增 /wiki 指令：游戏里输入「/wiki 模组英文名」（按 Tab 补全，从 A 到 Z 排），聊天栏里可以选择打开在线 Wiki 或本地 Wiki",
+    "联网启动游戏时自动把 Wiki 缓存到 .minecraft/ArqiuWikis，没网也能看",
+    "换了新图标",
+  ]},
+  { date: "2026-12-12", work: "tridents", version: "1.2.2", items: [
+    "支持 1.21.1 Fabric 和 NeoForge",
+    "修复了扔出去的三叉戟碰到后不会消失，扔得满地都是的 bug",
+    "内嵌的阿秋模组核心更新到 1.1.0（新增 /wiki 指令；1.21.1 Fabric 版没有内嵌核心）",
+  ]},
+  { date: "2026-12-12", work: "origolds", version: "1.1.6", items: [
+    "适配新版阿秋模组核心（1.1.0）：游戏内输入 /wiki 模组名称，聊天栏会给出打开这个模组 Wiki 的选项，可以选在线 Wiki 或本地 Wiki；本地没有缓存时，本地 Wiki 显示「[本地Wiki未缓存]」",
+  ]},
+  { date: "2026-12-12", work: "origolds-ar", version: "1.3.4", items: [
+    "适配新版阿秋模组核心（1.1.0）：游戏内输入 /wiki 模组名称，聊天栏会给出打开这个模组 Wiki 的选项，可以选在线 Wiki 或本地 Wiki；本地没有缓存时，本地 Wiki 显示「[本地Wiki未缓存]」",
+  ]},
+  { date: "2026-12-12", work: "origolds-ia", version: "1.1.4", items: [
+    "适配新版阿秋模组核心（1.1.0）：游戏内输入 /wiki 模组名称，聊天栏会给出打开这个模组 Wiki 的选项，可以选在线 Wiki 或本地 Wiki；本地没有缓存时，本地 Wiki 显示「[本地Wiki未缓存]」",
+  ]},
+  { date: "2026-12-12", work: "origolds-assembled", version: "1.0.2", items: [
+    "内嵌模组更新为金源工艺 1.1.6、古金极锻 1.3.4、工业时代 1.1.4（都适配了新版阿秋模组核心的 /wiki 指令）",
+  ]},
   { date: "2026-12-04", work: "arqiucore", version: "1.0.0", items: [
     "首个版本：更新提醒（进入世界时，装的阿秋的模组有新版本会在聊天栏提示）、模组列表双语名称",
     "已内嵌进阿秋的全部模组，不用单独下载",

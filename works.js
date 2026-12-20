@@ -97,7 +97,7 @@ const WORKS = [
     name: "三叉戟强无敌", en: "Awesome Tridents",
     desc: "原版三叉戟：逆天的获取难度，可爱的伤害，还会手抖丢进虚空永远离你而去。“为什么不让它有用点呢？”希望它能满足你对三叉戟的所有幻想！",
     cover: "img/tridents.webp", repo: "Awesome-Tridents",
-    versions: { Fabric: ["26.1.2", "26.2", "26.3"], NeoForge: ["26.1.2", "26.2", "26.3"] },
+    versions: { Fabric: ["1.21.1", "26.1.2", "26.2", "26.3"], NeoForge: ["1.21.1", "26.1.2", "26.2", "26.3"] },
   },
   {
     id: "uec", type: "mod", modid: "universal_elytra_chestplates", mcmod: 32695, status: "released", series: "原版小优化",
